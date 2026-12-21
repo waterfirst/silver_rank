@@ -152,7 +152,7 @@ async function getWeather(grid){
   const u=new URL(api.origin);
   if(u.protocol!=='https:'||u.username||u.password)throw Error('unsafe');
   const url=new URL('/weather',u.origin);url.search=new URLSearchParams(grid);
-  return fetch(url,{signal:AbortSignal.timeout(17000),credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()});
+  try {return await fetch(url,{signal:AbortSignal.timeout(9000),credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()});} catch {return fetchSnapshot();}
  }
  return fetchSnapshot();
 }
@@ -165,7 +165,7 @@ async function showWeather(){
   const w=v.weather; if(!w||w.nx!==grid.nx||w.ny!==grid.ny||!Number.isFinite(w.tempC)||!currentStamp(w.observedAt,2*3600000))throw Error('unavailable');
   liveFactors={weather:w.sky,temp:w.tempC<=5?'cold':w.tempC>=28?'hot':'mild'};
   const sky={dry:'강수 없음',rain:'비',snow:'눈·진눈깨비'}[w.sky]||'강수 상태 미확인';
-  $('weatherData').textContent=center.label+' · '+w.tempC.toFixed(1)+'°C · '+sky+' · '+ztime(w.observedAt)+' 관측';
+  $('weatherData').textContent=center.label+' · '+w.tempC.toFixed(1)+'°C · '+sky+' · '+ztime(w.observedAt)+' 관측'+(w.fetchedAs==='snapshot'?' · API 확인본':'');
   const now=Date.now(), next=Array.isArray(w.forecast)?w.forecast.filter(q=>Number.isFinite(q.tempC)&&Date.parse(q.validAt)>now&&Date.parse(q.validAt)<now+86400000):[];
   $('weatherForecast').textContent=next.length?'초단기예보: '+next.map(q=>ztime(q.validAt)+' '+q.tempC+'°C'+(q.sky==='rain'?' 비':q.sky==='snow'?' 눈':'' )).join(' · '):'유효한 초단기예보는 아직 없어요.';
   const hours=Array.isArray(w.shortForecast)?w.shortForecast.filter(q=>Number.isFinite(q.tempC)&&Date.parse(q.validAt)>now).slice(0,12).filter((_,i)=>i%3===0):[];
