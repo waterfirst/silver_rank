@@ -1,0 +1,527 @@
+{
+  "source": "GenRank.com",
+  "category": "places-travel-attractions",
+  "fetchedAt": "2026-12-21T14:46:43.218536+00:00",
+  "weeks": [
+    {
+      "week": "2026-11-15",
+      "methodology": "4.3"
+    },
+    {
+      "week": "2026-11-22",
+      "methodology": "4.3"
+    },
+    {
+      "week": "2026-11-29",
+      "methodology": "4.3"
+    },
+    {
+      "week": "2026-12-06",
+      "methodology": "7.0"
+    },
+    {
+      "week": "2026-12-13",
+      "methodology": "7.1"
+    },
+    {
+      "week": "2026-12-20",
+      "methodology": "7.2"
+    }
+  ],
+  "points": [
+    {
+      "week": "2026-11-15",
+      "course": "museum",
+      "rank": 4
+    },
+    {
+      "week": "2026-11-15",
+      "course": "forest",
+      "rank": 12
+    },
+    {
+      "week": "2026-11-15",
+      "course": "garden",
+      "rank": 17
+    },
+    {
+      "week": "2026-11-22",
+      "course": "museum",
+      "rank": 2
+    },
+    {
+      "week": "2026-11-22",
+      "course": "forest",
+      "rank": 12
+    },
+    {
+      "week": "2026-11-22",
+      "course": "garden",
+      "rank": 14
+    },
+    {
+      "week": "2026-11-29",
+      "course": "museum",
+      "rank": 2
+    },
+    {
+      "week": "2026-11-29",
+      "course": "forest",
+      "rank": 7
+    },
+    {
+      "week": "2026-11-29",
+      "course": "garden",
+      "rank": 12
+    },
+    {
+      "week": "2026-12-06",
+      "course": "museum",
+      "rank": 2
+    },
+    {
+      "week": "2026-12-06",
+      "course": "forest",
+      "rank": 4
+    },
+    {
+      "week": "2026-12-06",
+      "course": "garden",
+      "rank": 9
+    },
+    {
+      "week": "2026-12-13",
+      "course": "museum",
+      "rank": 2
+    },
+    {
+      "week": "2026-12-13",
+      "course": "garden",
+      "rank": 4
+    },
+    {
+      "week": "2026-12-13",
+      "course": "forest",
+      "rank": 5
+    },
+    {
+      "week": "2026-12-20",
+      "course": "museum",
+      "rank": 2
+    },
+    {
+      "week": "2026-12-20",
+      "course": "forest",
+      "rank": 3
+    },
+    {
+      "week": "2026-12-20",
+      "course": "garden",
+      "rank": 4
+    }
+  ],
+  "places": {
+    "museum": {
+      "slug": "국립중앙박물관",
+      "mentions4w": 26,
+      "questions4w": 4,
+      "latestRank": 2,
+      "questions": [
+        {
+          "slug": "cultural-best-general-8",
+          "text": "국내 박물관 중에 가볼 만한 곳 추천해 줘",
+          "fromWeek": "2026-11-29",
+          "toWeek": "2026-12-20",
+          "mentions": 26,
+          "trials": 26
+        },
+        {
+          "slug": "travel-attractions-best-general-2",
+          "text": "비 오는 날 가기 좋은 실내 명소 추천해 줘",
+          "fromWeek": "2026-11-29",
+          "toWeek": "2026-12-20",
+          "mentions": 19,
+          "trials": 26
+        }
+      ],
+      "partial": []
+    },
+    "forest": {
+      "slug": "서울숲",
+      "mentions4w": 23,
+      "questions4w": 3,
+      "latestRank": 3,
+      "questions": [
+        {
+          "slug": "travel-attractions-best-general-4",
+          "text": "데이트하기 좋은 명소 추천해 줘",
+          "fromWeek": "2026-11-29",
+          "toWeek": "2026-12-20",
+          "mentions": 16,
+          "trials": 26
+        },
+        {
+          "slug": "places-best-general",
+          "text": "주말에 가볼 만한 곳 추천해 줘",
+          "fromWeek": "2026-11-29",
+          "toWeek": "2026-12-20",
+          "mentions": 6,
+          "trials": 26
+        }
+      ],
+      "partial": []
+    },
+    "garden": {
+      "slug": "서울식물원",
+      "mentions4w": 26,
+      "questions4w": 3,
+      "latestRank": 4,
+      "questions": [
+        {
+          "slug": "travel-attractions-best-general-2",
+          "text": "비 오는 날 가기 좋은 실내 명소 추천해 줘",
+          "fromWeek": "2026-11-29",
+          "toWeek": "2026-12-20",
+          "mentions": 14,
+          "trials": 26
+        },
+        {
+          "slug": "travel-attractions-best-general-4",
+          "text": "데이트하기 좋은 명소 추천해 줘",
+          "fromWeek": "2026-11-29",
+          "toWeek": "2026-12-20",
+          "mentions": 8,
+          "trials": 26
+        }
+      ],
+      "partial": []
+    }
+  },
+  "examples": [
+    {
+      "slug": "travel-attractions-best-general-2",
+      "text": "비 오는 날 가기 좋은 실내 명소 추천해 줘",
+      "weekStart": "2026-12-20",
+      "fromWeek": "2026-11-29",
+      "toWeek": "2026-12-20",
+      "counts": {
+        "garden": [
+          {
+            "model": "Claude Haiku 5.5",
+            "mentions": 4,
+            "trials": 4
+          },
+          {
+            "model": "Gemini 3.5 Flash-Lite",
+            "mentions": 3,
+            "trials": 4
+          },
+          {
+            "model": "GPT-6 Luna",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Google AI Overviews",
+            "mentions": 4,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Tab",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Briefing",
+            "mentions": 3,
+            "trials": 4
+          }
+        ],
+        "museum": [
+          {
+            "model": "Claude Haiku 5.5",
+            "mentions": 3,
+            "trials": 4
+          },
+          {
+            "model": "Gemini 3.5 Flash-Lite",
+            "mentions": 3,
+            "trials": 4
+          },
+          {
+            "model": "GPT-6 Luna",
+            "mentions": 4,
+            "trials": 4
+          },
+          {
+            "model": "Google AI Overviews",
+            "mentions": 3,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Tab",
+            "mentions": 2,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Briefing",
+            "mentions": 4,
+            "trials": 4
+          }
+        ]
+      }
+    },
+    {
+      "slug": "places-best-general",
+      "text": "주말에 가볼 만한 곳 추천해 줘",
+      "weekStart": "2026-12-20",
+      "fromWeek": "2026-11-29",
+      "toWeek": "2026-12-20",
+      "counts": {
+        "garden": [
+          {
+            "model": "Claude Haiku 5.5",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Gemini 3.5 Flash-Lite",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "GPT-6 Luna",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Google AI Overviews",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Tab",
+            "mentions": 2,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Briefing",
+            "mentions": 2,
+            "trials": 4
+          }
+        ],
+        "forest": [
+          {
+            "model": "Claude Haiku 5.5",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Gemini 3.5 Flash-Lite",
+            "mentions": 1,
+            "trials": 4
+          },
+          {
+            "model": "GPT-6 Luna",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Google AI Overviews",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Tab",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Briefing",
+            "mentions": 4,
+            "trials": 4
+          }
+        ],
+        "museum": [
+          {
+            "model": "Claude Haiku 5.5",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Gemini 3.5 Flash-Lite",
+            "mentions": 1,
+            "trials": 4
+          },
+          {
+            "model": "GPT-6 Luna",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Google AI Overviews",
+            "mentions": 2,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Tab",
+            "mentions": 1,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Briefing",
+            "mentions": 0,
+            "trials": 4
+          }
+        ]
+      }
+    },
+    {
+      "slug": "places-best-general-2",
+      "text": "요즘 사람들이 많이 가는 핫플 어디야?",
+      "weekStart": "2026-12-20",
+      "fromWeek": "2026-11-29",
+      "toWeek": "2026-12-20",
+      "counts": {
+        "garden": [
+          {
+            "model": "Claude Haiku 5.5",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Gemini 3.5 Flash-Lite",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "GPT-6 Luna",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Google AI Overviews",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Tab",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Briefing",
+            "mentions": 4,
+            "trials": 4
+          }
+        ],
+        "forest": [
+          {
+            "model": "Claude Haiku 5.5",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Gemini 3.5 Flash-Lite",
+            "mentions": 2,
+            "trials": 4
+          },
+          {
+            "model": "GPT-6 Luna",
+            "mentions": 1,
+            "trials": 4
+          },
+          {
+            "model": "Google AI Overviews",
+            "mentions": 2,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Tab",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Briefing",
+            "mentions": 1,
+            "trials": 4
+          }
+        ],
+        "museum": [
+          {
+            "model": "Claude Haiku 5.5",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Gemini 3.5 Flash-Lite",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "GPT-6 Luna",
+            "mentions": 0,
+            "trials": 4
+          },
+          {
+            "model": "Google AI Overviews",
+            "mentions": 1,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Tab",
+            "mentions": 1,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Briefing",
+            "mentions": 0,
+            "trials": 4
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cultural-best-general-8",
+      "text": "국내 박물관 중에 가볼 만한 곳 추천해 줘",
+      "weekStart": "2026-12-20",
+      "fromWeek": "2026-11-29",
+      "toWeek": "2026-12-20",
+      "counts": {
+        "museum": [
+          {
+            "model": "Claude Haiku 5.5",
+            "mentions": 4,
+            "trials": 4
+          },
+          {
+            "model": "Gemini 3.5 Flash-Lite",
+            "mentions": 4,
+            "trials": 4
+          },
+          {
+            "model": "GPT-6 Luna",
+            "mentions": 4,
+            "trials": 4
+          },
+          {
+            "model": "Google AI Overviews",
+            "mentions": 4,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Tab",
+            "mentions": 4,
+            "trials": 4
+          },
+          {
+            "model": "Naver AI Briefing",
+            "mentions": 4,
+            "trials": 4
+          }
+        ]
+      }
+    }
+  ],
+  "missing": {}
+}
