@@ -18,6 +18,7 @@ header{padding:0;border:0;background:#173e30;color:white;border-radius:1rem;over
 @media(prefers-reduced-motion:reduce){.snap{animation:none!important}svg animate{display:none}}
 .foodArt{display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#deebdd,#f5e8d0);min-height:106px;font-size:64px;color:#2a5f4a}#foodCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.75rem}#foodCards .card{margin:0}#foodLinks a,#food a{overflow-wrap:anywhere}
 #railFilters input{min-width:0;width:100%;font:inherit;border:1px solid #a1b2a7;border-radius:12px;padding:12px;background:#fff;color:#17382c}#railScope{font-weight:700}
+#routeOrigin{display:block;width:min(100%,32rem);margin:.5rem 0 1rem;padding:.85rem;font:inherit;border:1px solid #9db4a7;border-radius:10px}#journey .row{flex-wrap:wrap}.routeAction{display:inline-block;background:#1b6049;color:white;border-radius:12px;font-weight:800;padding:.75rem 1rem}
 </style></head><body><main><header><div class="hero-copy"><div class="mast"><div><span class="tag">SilverRank · 공공데이터</span><h1>오늘은 편하게 나가요</h1></div><button id="scale" type="button" aria-label="글씨 크기 변경">돋보기 · 100%</button></div><p>덜 걷고, 덜 서고, 예산에 맞춰 고르는 나들이.</p></div><figure class="hero-cover"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG/1920px-Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG" alt="동작역으로 들어오는 서울 지하철 4호선 열차"><figcaption>동작역 4호선 · <a href="https://commons.wikimedia.org/wiki/File:Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG">Mtattrain / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure></header>
 <p class="note"><b>공공데이터 모드:</b> 아래 혼잡 히트맵은 서울교통공사의 2026년 9월 평일 집계입니다. 지금 열차의 혼잡도·기상청 실황·예보는 승인된 자료가 들어오기 전까지 표시하지 않습니다. 코스 순서는 선택 조건을 반영한 서비스 제안이지 실측 접근성 순위가 아닙니다.</p><section class="panel" id="weatherLive"><h2>기상청 실황과 단기예보</h2><p id="weatherData" role="status">조회 상태 확인 중</p><p id="weatherForecast"></p><p id="shortForecast"></p><button id="useLocation" type="button">내 위치 사용</button><p id="locationState" class="quiet">위치를 허용하지 않으면 서울 국립중앙박물관 기준으로 안내해요.</p><p><a href="https://apihub.kma.go.kr/apiList.do?seqApi=10">기상청 원자료</a> · <button id="weatherReload" type="button">다시 확인</button></p></section>
 <section id="visual" class="panel"><div class="vtop"><div><h2>오늘 조건에 맞는 나들이</h2><p class="quiet">왼쪽은 기본 순위, 오른쪽은 확인된 날씨와 관심사를 반영한 순위예요.</p></div><button id="playVisual" type="button" aria-pressed="false">순위 변화 재생</button></div><div id="chartwrap" class="chartwrap"></div><div id="rankcompare" class="compare"></div><p class="cfoot" id="comparewhy" role="status"></p></section><section class="panel"><h2>나들이 조건 고르기</h2><div class="controls">
@@ -26,7 +27,14 @@ header{padding:0;border:0;background:#173e30;color:white;border-radius:1rem;over
 </div><p><button id="easy" aria-pressed="false" type="button">걷기 부담 줄이기</button></p><p id="change" role="status"></p></section>
 <div class="layout"><section><h2>오늘 갈 곳 <span class="quiet">· 선택 조건순</span></h2><div id="rank"></div></section>
 <section class="panel" id="trip"><h2 id="tripTitle">선택한 코스</h2><p class="quiet">경로 개념도 · 실측 거리·무계단 연결 확인 전</p><div id="map" class="map"></div><h3>다음 한 걸음</h3><p class="step" id="step" aria-live="polite"></p><div class="row"><button id="prev" type="button">이전</button><button id="next" type="button">다음</button><button id="speak" type="button">읽어줘</button></div><p class="quiet" id="voiceStatus" role="status"></p></section></div>
-<section class="panel" id="food"><h2>코스 주변 식당</h2><div id="foodCards" role="region" aria-label="코스 주변 식당"></div><p><a id="courseMap" href="https://map.naver.com/">코스 주변 식당 지도</a> · <a id="nearMap" href="https://maps.google.com/" hidden>내 위치 주변 식당 지도</a></p><p class="quiet">영업 중 여부, 가격, 무계단 출입은 방문 전에 확인해 주세요.</p></section><section class="panel"><h2>역 찾기 · 덜 붐비는 때</h2><div class="controls" id="railFilters"><label>호선<select id="railLine"></select></label><label>역 이름으로 찾기<input type="search" id="railSearch" placeholder="예: 서울역, 이촌" autocomplete="off"></label><label>역<select id="railStation"></select></label><label>다음 역<select id="railNext"></select></label></div><p id="railScope" class="quiet" role="status"></p><p><a href="https://www.data.go.kr/data/15120713/fileData.do">서울교통공사 공식 노선도</a></p><div class="row"><button id="now" type="button" aria-pressed="false">지금 갈래</button><button id="later" type="button" aria-pressed="true">나중에 갈래</button></div><div id="traffic"></div></section>
+<section class="panel" id="journey"><h2>여기서 코스까지 길찾기</h2>
+<p id="journeyGoal"></p>
+<div class="row"><button id="routeGeo" type="button">내 위치로 출발</button><button id="routeStop" type="button">역 찾기에서 고른 역으로 출발</button></div>
+<p id="journeyOrigin" class="quiet" role="status"></p>
+<label for="routeOrigin">또는 출발역·장소 직접 입력</label><input id="routeOrigin" type="search" maxlength="100" autocomplete="off" placeholder="예: 상현역, 서울역">
+<div class="row"><a class="routeAction" id="routeTransit" href="https://www.google.com/maps/" target="_blank" rel="noopener noreferrer">대중교통 길찾기</a><a id="routeSubway" href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer" hidden>카카오 지하철 길찾기</a><a id="routeWalk" href="https://www.google.com/maps/" target="_blank" rel="noopener noreferrer">도보 길찾기</a></div>
+<p class="quiet">길찾기를 누를 때만 출발지와 목적지를 지도 서비스에 보내요. 지도에서 환승과 마지막 도보 거리·시간을 확인해 주세요. 무계단 경로나 막차를 보장하지 않아요.</p>
+</section><section class="panel" id="food"><h2>코스 주변 식당</h2><div id="foodCards" role="region" aria-label="코스 주변 식당"></div><p><a id="courseMap" href="https://map.naver.com/">코스 주변 식당 지도</a> · <a id="nearMap" href="https://maps.google.com/" hidden>내 위치 주변 식당 지도</a></p><p class="quiet">영업 중 여부, 가격, 무계단 출입은 방문 전에 확인해 주세요.</p></section><section class="panel"><h2>역 찾기 · 덜 붐비는 때</h2><div class="controls" id="railFilters"><label>호선<select id="railLine"></select></label><label>역 이름으로 찾기<input type="search" id="railSearch" placeholder="예: 서울역, 이촌" autocomplete="off"></label><label>역<select id="railStation"></select></label><label>다음 역<select id="railNext"></select></label></div><p id="railScope" class="quiet" role="status"></p><p><a href="https://www.data.go.kr/data/15120713/fileData.do">서울교통공사 공식 노선도</a></p><div class="row"><button id="now" type="button" aria-pressed="false">지금 갈래</button><button id="later" type="button" aria-pressed="true">나중에 갈래</button></div><div id="traffic"></div></section>
 <section class="panel"><h2>나들이 풍경</h2><p class="quiet">장소를 알아보기 위한 현장 사진이야. 오늘의 영업·혼잡 상태를 보여주는 사진은 아니야.</p><div class="album" id="album"></div></section><details><summary>데이터 출처와 시제품 한계</summary><ul>
 <li><a href="https://www.genrank.com/ko-kr/c/places-travel-attractions">GenRank.com 관광 명소</a> · 공개 출처. 박물관의 공개 에디션 확인값과 이 화면의 조건순 추천은 서로 다른 지표입니다; 인증 API 자동 업데이트는 대기 중.</li>
 <li><a href="https://www.data.go.kr/data/15179296/openapi.do">서울교통공사 실시간 열차 혼잡도</a> · 공식 지원 2·4·5·7호선. 현재 미연동.</li>
@@ -120,7 +128,7 @@ function dfsGrid(latitude,longitude){
  const theta=(longitude-126)*r*sn;
  return {nx:Math.floor(ra*Math.sin(theta)+43+.5),ny:Math.floor(ro-ra*Math.cos(theta)+136+.5)};
 }
-let center={lat:37.5240,lon:126.9804, label:'서울 국립중앙박물관 기준'};
+let center={lat:37.5240,lon:126.9804, label:'서울 국립중앙박물관 기준'},routePosition=null;
 async function getWeather(grid){
  const api=await fetch('./weather-config.json',{cache:'no-store',signal:AbortSignal.timeout(3500)}).then(r=>r.ok?r.json():null).catch(()=>null);
  if(api?.origin) {
@@ -157,7 +165,7 @@ function usePosition(){
  if(!navigator.geolocation){$('locationState').textContent='이 브라우저는 내 위치를 사용할 수 없어요.';return}
  navigator.geolocation.getCurrentPosition(({coords})=>{
   if(coords.latitude<32||coords.latitude>39||coords.longitude<123||coords.longitude>133){$('locationState').textContent='국내 기상 격자만 지원해요. 기본 지역을 유지해요.';return}
-  center={lat:coords.latitude,lon:coords.longitude,label:'내 위치 주변'};
+  center={lat:coords.latitude,lon:coords.longitude,label:'내 위치 주변'};routePosition={lat:coords.latitude,lon:coords.longitude};$('routeOrigin').value='';renderJourney();
   $('locationState').textContent='내 위치를 이 페이지에서만 사용해요. 날씨 서버에는 기상 격자 번호만 보내요.';
   const m=$('nearMap');m.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('음식점 '+center.lat.toFixed(3)+','+center.lon.toFixed(3));m.hidden=false;
   showWeather();
@@ -181,7 +189,7 @@ function updateRank(){const b=$('budget').value;let rows=ranking(liveFactors.wea
  $('change').textContent=change;prevRank=head??'';let rank=0;
  $('rank').innerHTML=rows.map(({x,over,reasons})=>'<article class="card changed"><span class="rank">'+(over?'요금 미확인':(++rank)+'위')+'</span>'+(x.id==='museum'?photo(pictures.museum,'course-photo'):['onyang','market'].includes(x.id)?photo(pictures.onyang,'course-photo'):'<div class="foodArt" aria-hidden="true">'+x.icon+'</div>')+'<h3>'+x.name+'</h3><p><span class="badge">'+x.note+'</span></p>'+(x.id==='museum'?'<p class="quiet"><a href="https://www.genrank.com/ko-kr/w/2026-52/c/places-travel-attractions">GenRank 관광 명소 · 2026-52주 공개 2위</a></p>':'<p class="quiet">이 코스의 GenRank 공식 순위 미확인</p>')+'<p>'+ (reasons.join(' · ')||'기본 추천 순서')+'</p><p class="quiet">왕복 교통비·식사·입장료 총액은 확인 필요</p><div class="row"><button data-trip="'+x.id+'" type="button">코스 보기</button><a href="'+x.source+'">공식 안내</a></div></article>').join('');
  if(ok.length&&(selected.id!==ok[0].x.id)){selected=ok[0].x;step=0}renderTrip();}
-function renderTrip(){ $('tripTitle').textContent=selected.name;$('map').innerHTML='<svg viewBox="0 0 310 195" role="img" aria-label="선택한 코스의 순서도"><path d="M25 32 L25 150" stroke="#32795e" stroke-width="6" stroke-linecap="round" fill="none"/>'+selected.nodes.map((x,i)=>{let y=32+59*i;return '<circle cx="25" cy="'+y+'" r="10" class="'+(i===step?'route-current':'route-node')+'"/><text x="46" y="'+(y+5)+'">'+x+'</text>'}).join('')+'</svg>' ;$('step').textContent=(step+1)+' / '+selected.steps.length+' · '+selected.steps[step];$('prev').disabled=step===0;$('next').disabled=step===selected.steps.length-1;$('voiceStatus').textContent='';renderTraffic();renderFood()}
+function renderTrip(){ $('tripTitle').textContent=selected.name;$('map').innerHTML='<svg viewBox="0 0 310 195" role="img" aria-label="선택한 코스의 순서도"><path d="M25 32 L25 150" stroke="#32795e" stroke-width="6" stroke-linecap="round" fill="none"/>'+selected.nodes.map((x,i)=>{let y=32+59*i;return '<circle cx="25" cy="'+y+'" r="10" class="'+(i===step?'route-current':'route-node')+'"/><text x="46" y="'+(y+5)+'">'+x+'</text>'}).join('')+'</svg>' ;$('step').textContent=(step+1)+' / '+selected.steps.length+' · '+selected.steps[step];$('prev').disabled=step===0;$('next').disabled=step===selected.steps.length-1;$('voiceStatus').textContent='';renderTraffic();renderFood();renderJourney()}
 function renderTraffic(){
  $('now').setAttribute('aria-pressed',String(view==='now'));$('later').setAttribute('aria-pressed',String(view==='later'));
  if(!state.station||!state.next){$('traffic').textContent='역과 다음 역을 선택해 주세요.';return}
@@ -206,6 +214,38 @@ function drawViz(){
  const best=slots.reduce((a,b)=>a.pct<=b.pct?a:b);
  $('viz').innerHTML='<h3>'+row[0]+' → '+state.next+' 방면 · 30분 평균 혼잡도</h3><p>표시된 08~20시 중 가장 낮은 구간: <b>'+best.label+' 시작 · '+best.pct.toFixed(1)+'%</b>. 빈 좌석 수는 알 수 없습니다.</p><div class="heat">'+slots.map(q=>'<div class="cell '+(q.pct>=80?'high':q.pct>=45?'mid':'low')+'">'+q.label+'<br><strong>'+q.pct.toFixed(1)+'%</strong></div>').join('')+'</div><p class="quiet">색상은 이 차트의 구간 구분(45% 미만 / 45~80% 미만 / 80% 이상)이며 안전 판정이 아닙니다. 주말·계절·날씨별 집계는 확인자료 없음.</p>';
 }
+const journeyPlaces={
+ onyang:['온양온천전통시장, 충청남도 아산시','온양온천역'],
+ market:['온양온천전통시장, 충청남도 아산시','온양온천역'],
+ museum:['국립중앙박물관, 서울 용산구 서빙고로 137','이촌역'],
+ craft:['서울공예박물관, 서울 종로구 율곡로3길 4','안국역'],
+ forest:['서울숲, 서울 성동구','서울숲역'],
+ palace:['덕수궁 대한문, 서울 중구 세종대로 99','시청역'],
+ garden:['서울식물원 식물문화센터, 서울 강서구 마곡동로 161','마곡나루역']
+};
+function renderJourney(){
+ const [target,finalStation]=journeyPlaces[selected.id];
+ const input=$('routeOrigin').value.trim();
+ const coord=routePosition&&!input?routePosition.lat.toFixed(5)+','+routePosition.lon.toFixed(5):'';
+ const origin=input||coord;
+ $('journeyGoal').textContent='목적지: '+target+(selected.id==='onyang'?' · 온천탕이 아닌 시장까지 안내해요.':'')+' · 가까운 역: '+finalStation;
+ $('journeyOrigin').textContent=input?'출발: '+input:coord?'출발: 확인한 내 위치':'출발지를 아직 정하지 않았어요. 지도에서 선택하거나 출발역을 입력해 주세요.';
+ for(const [id,mode] of [['routeTransit','transit'],['routeWalk','walking']]){
+  const q=new URLSearchParams({api:'1',destination:target,travelmode:mode});if(origin)q.set('origin',origin);
+  $(id).href='https://www.google.com/maps/dir/?'+q;
+ }
+ const rail=$('routeSubway');
+ const station=input.endsWith('역')?input:'';
+ rail.hidden=!station;
+ if(station)rail.href='https://map.kakao.com/link/by/subway/seoul/'+encodeURIComponent(station)+'/'+encodeURIComponent(finalStation);
+}
+$('routeGeo').addEventListener('click',usePosition);
+$('routeStop').addEventListener('click',()=>{
+ if(!state.station){$('journeyOrigin').textContent='먼저 아래 역 찾기에서 역을 골라 주세요.';return;}
+ $('routeOrigin').value=(state.station.endsWith('역')?state.station:state.station+'역');renderJourney();
+});
+$('routeOrigin').addEventListener('input',renderJourney);
+
 $('playVisual').addEventListener('click',updateRank);
 for(const x of ['want','budget'])$(x).addEventListener('change',updateRank);
 $('easy').addEventListener('click',()=>{$('easy').setAttribute('aria-pressed',String($('easy').getAttribute('aria-pressed')!=='true'));updateRank()});
