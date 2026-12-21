@@ -1,0 +1,14 @@
+{
+  "weather": {
+    "nx": 60,
+    "ny": 126,
+    "area": "서울 용산 기상 격자",
+    "tempC": 1.6,
+    "sky": "dry",
+    "rain": 0,
+    "observedAt": "2026-12-21T23:00:00+09:00",
+    "fetchedAs": "snapshot",
+    "forecast": [],
+    "shortForecast": []
+  }
+}
