@@ -1,0 +1,5 @@
+name = "silver-rank-weather"
+main = "worker.mjs"
+compatibility_date = "2026-12-21"
+[observability]
+enabled = false
