@@ -26,13 +26,13 @@ header{padding:0;border:0;background:#173e30;color:white;border-radius:1rem;over
 <p class="note"><b>공공데이터 모드:</b> 아래 혼잡 히트맵은 서울교통공사의 2026년 9월 평일 집계입니다. 지금 열차의 혼잡도·기상청 실황·예보는 승인된 자료가 들어오기 전까지 표시하지 않습니다. 코스 순서는 선택 조건을 반영한 서비스 제안이지 실측 접근성 순위가 아닙니다.</p><section class="panel" id="weatherLive"><h2>기상청 실황과 단기예보</h2><p id="weatherData" role="status">조회 상태 확인 중</p><p id="weatherForecast"></p><p id="shortForecast"></p><button id="useLocation" type="button">내 위치 사용</button><p id="locationState" class="quiet">위치를 허용하지 않으면 서울 국립중앙박물관 기준으로 안내해요.</p><p><a href="https://apihub.kma.go.kr/apiList.do?seqApi=10">기상청 원자료</a> · <button id="weatherReload" type="button">다시 확인</button></p></section>
 <section id="visual" class="panel"><div class="vtop"><div><h2>오늘 조건에 맞는 나들이</h2><p class="quiet">왼쪽은 기본 순위, 오른쪽은 확인된 날씨와 관심사를 반영한 순위예요.</p></div><button id="playVisual" type="button" aria-pressed="false">순위 변화 재생</button></div><div id="chartwrap" class="chartwrap"></div><div id="rankcompare" class="compare"></div><p class="cfoot" id="comparewhy" role="status"></p></section><section class="panel"><h2>나들이 조건 고르기</h2><div class="controls">
 <label>나들이 관심사<select id="want"><option value="any">아무거나 좋아요</option><option value="warm">따뜻한 온천</option><option value="museum">실내 전시</option><option value="market">시장 구경·먹거리</option><option value="walk">공원 산책</option><option value="history">궁궐·역사</option><option value="craft">공예·전통</option><option value="garden">식물원·온실</option></select></label>
-<label>일반 입장료 한도<select id="budget"><option value="none">제한 없음</option><option value="0">입장 무료만</option><option value="1000">1,000원 이하</option><option value="5000">5,000원 이하</option></select></label>
+<label>입장료 적용 기준<select id="rankPerson"><option value="0">일반 성인</option><option value="1">만 65세 이상 우대 대상</option></select></label><label>입장료 한도<select id="budget"><option value="none">제한 없음</option><option value="0">입장 무료만</option><option value="1000">1,000원 이하</option><option value="5000">5,000원 이하</option></select></label>
 </div><p><button id="easy" aria-pressed="false" type="button">걷기 부담 줄이기</button></p><p id="change" role="status"></p></section>
 <section class="panel" id="genrankView"><div class="vtop"><div><h2>AI 추천 순위와 내 조건 비교</h2><p class="quiet">AI가 자주 추천한 곳과, 내 관심사·입장료 조건에 맞는 곳을 따로 봐요.</p></div><span class="badge">GenRank.com</span></div><p id="genrankStatus" role="status"></p><div class="gr-grid" id="genrankRows"></div><p class="quiet">GenRank.com은 AI 답변에서의 노출 지표예요. 실제 방문량, 안전도, 접근성 평가가 아니에요. <a href="https://www.genrank.com/ko-kr/c/places-travel-attractions">GenRank.com 관광 명소 전체 순위</a></p></section>
 <section class="panel gr-discovery" id="genrankEvidence">
   <div class="vtop"><div><h2>AI가 찾은 곳 중, 오늘 갈 곳</h2><p>GenRank.com 질문으로 후보를 찾고, 내 관심사와 입장료 한도로 다시 고르세요.</p></div><span class="badge">AI 질문 → 내 조건 → 가는 길</span></div>
   <p id="grEvidenceStatus" class="quiet" role="status">GenRank.com 질문과 주간 추이 확인 중…</p>
-  <div class="row gr-presets"><button id="grFree" type="button">입장 무료만</button><button id="grGarden" type="button">식물원·온실 관심</button><button id="grAll" type="button">입장료 제한 풀기</button></div>
+  <div class="row gr-presets"><button id="grFree" type="button">성인 무료만</button><button id="grFree65" type="button">65세 이상 무료만</button><button id="grGarden" type="button">식물원·온실 관심</button><button id="grAll" type="button">입장료 제한 풀기</button></div>
   <div id="grQuestions"></div>
   <details class="gr-detail" id="grTrendPanel"><summary>최근 6개 주간 에디션의 순위 변화</summary><div id="grTrend"></div></details>
   <details class="gr-detail"><summary>장소별로 어떤 질문에 나왔는지 보기</summary><p class="quiet">장소 요약의 질문별 수치는 API가 제공한 전체 표본을 합산한 값이에요. 위의 가중 패널 집계와 분모가 다를 수 있어요.</p><div class="gr-grid" id="grProfiles"></div></details>
@@ -75,13 +75,13 @@ const trips=[
 const expenses={"museum":[0,0,"상설전시 기준 · 일부 특별전은 별도","https://www.museum.go.kr/MUSEUM/contents/M0101000000.do"],"craft":[0,0,"일반 전시 기준 · 대관전시 등은 유료일 수 있음","https://craftmuseum.seoul.go.kr/preview/visit"],"forest":[0,0,"공원 산책 기준 · 일부 시설 및 프로그램은 별도","https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=104373"],"palace":[1000,0,"덕수궁 기본 관람 · 만 65세 이상은 신분증 등 증빙 지참 · 미술관 별도","https://royal.khs.go.kr/ROYAL/contents/R703000000.do?schGroupCode=dsg"],"garden":[5000,0,"주제원·온실 기준 · 만 65세 이상 무료 · 열린숲·호수원·습지원은 일반도 무료","https://korean.visitseoul.net/nature/%EC%84%9C%EC%9A%B8%EC%8B%9D%EB%AC%BC%EC%9B%90_/27397"],"market":[0,0,"시장 구경 기준 · 식사와 장보기는 별도","https://www.asan.go.kr/main/cms/?no=286"],"onyang":[null,null,"시장 구경은 무료 · 온천탕 입욕료와 경로 할인은 시설마다 달라 별도 확인","https://tour.chungnam.go.kr/prog/trsrcn/kor/sub02_01_02/view.do?trsrcnNo=875"]};
 const won=n=>n===null?'미확인':n===0?'무료':n.toLocaleString('ko-KR')+'원';
 function feePill(x){const [adult,senior,note,url]=expenses[x.id];return '<p class="fee-pill"><b>'+(adult===null?'온천 입욕료 별도 확인':'입장 '+won(adult)+(senior===adult?'':' · 만 65세 이상 '+won(senior)))+'</b> · <a href="'+url+'">공식 요금·조건</a></p>';}
-function ranking(w,temp,want,easy,budget){return trips.map(x=>{
+function ranking(w,temp,want,easy,budget,person=0){return trips.map(x=>{
  const reasons=[]; let score=x.base;
  if(w==='rain'||w==='snow'){score+=x.outdoor*3;reasons.push(x.outdoor===1?'실내 비중이 높은 예시':'야외 구간이 있는 예시')}
  if(temp==='cold'||temp==='hot'){score+=x.outdoor*2;reasons.push('기온 조건에 야외 노출 반영')}
  if(easy){score+=x.walk*2;reasons.push(x.walk===1?'걷기 부담이 낮은 예시':'보행 연결 확인 필요')}
  if(want!=='any'&&want===x.category){score-=30;reasons.push('고른 관심사에 해당')}
- const admission=expenses[x.id][0];const over=budget!==null&&(admission===null||admission>budget);if(over)reasons.unshift(admission===null?'입장·입욕 금액이 미확인':'일반 입장료가 한도를 초과');
+ const admission=expenses[x.id][person];const over=budget!==null&&(admission===null||admission>budget);if(over)reasons.unshift(admission===null?'입장·입욕 금액이 미확인':'선택한 입장료가 한도를 초과');
  return {x,score,over,reasons};
  }).sort((a,b)=>Number(a.over)-Number(b.over)||a.score-b.score||a.x.base-b.x.base)}
 const pictures={
@@ -266,7 +266,7 @@ function compareRanks(rows){
  $('chartwrap').innerHTML=p.length?'<svg viewBox="0 0 510 164" role="img" aria-label="기본 조건에서 현재 추천까지 순위가 바뀌는 선 그래프"><rect x="65" y="10" width="383" height="141" rx="16" fill="#edf2e9"/><g font-size="16" fill="#18392d" font-weight="700">'+lines+'</g></svg>':'';
  $('comparewhy').textContent=p.length&&p[0].x.id!==before[0].x.id?'조건순 1위가 '+p[0].x.name+'로 바뀌었어요. '+p[0].reasons.join(' · '):p.length?'같은 곳이 조건순 1위예요.':'현재 입장료 한도에서 확인된 후보가 없어요.';
 }
-function updateRank(){const b=$('budget').value;let rows=ranking(liveFactors.weather,liveFactors.temp,$('want').value,$('easy').getAttribute('aria-pressed')==='true',b==='none'?null:Number(b));
+function updateRank(){const b=$('budget').value;let rows=ranking(liveFactors.weather,liveFactors.temp,$('want').value,$('easy').getAttribute('aria-pressed')==='true',b==='none'?null:Number(b),Number($('rankPerson').value));
  compareRanks(rows); const ok=rows.filter(o=>!o.over);grLocal=ok;drawGenrank();window.SilverRankEvidence?.update(ok.map(o=>({id:o.x.id,name:o.x.name,category:o.x.category})), $('want').value);const head=ok[0]?.x.name;const change=!head?'입장료 한도에 맞는 확인된 후보 없음':prevRank&&head!==prevRank?'조건이 바뀌어 1위가 '+head+'로 바뀌었어요.':'현재 조건순 1위: '+head;
  $('change').textContent=change;prevRank=head??'';let rank=0;
  $('rank').innerHTML=rows.map(({x,over,reasons})=>'<article class="card changed"><span class="rank">'+(over?'한도 밖·미확인':(++rank)+'위')+'</span>'+photo(pictures[x.id]||pictures.onyang,'course-photo')+'<h3>'+x.name+'</h3><p><span class="badge">'+x.note+'</span></p>'+grCard(x)+'<p>'+ (reasons.join(' · ')||'기본 추천 순서')+'</p><p class="quiet">교통비·식사·추가 체험은 별도</p>'+feePill(x)+'<div class="row"><button data-trip="'+x.id+'" type="button">코스 보기</button><a href="'+x.source+'">공식 안내</a></div></article>').join('');
@@ -348,14 +348,15 @@ $('routeStop').addEventListener('click',()=>{
 $('routeOrigin').addEventListener('input',renderJourney);
 
 $('playVisual').addEventListener('click',updateRank);
-for(const x of ['want','budget'])$(x).addEventListener('change',updateRank);
+for(const x of ['want','budget','rankPerson'])$(x).addEventListener('change',updateRank);
 $('easy').addEventListener('click',()=>{$('easy').setAttribute('aria-pressed',String($('easy').getAttribute('aria-pressed')!=='true'));updateRank()});
 $('rank').addEventListener('click',e=>{const b=e.target.closest('[data-trip]');if(b){selected=trips.find(q=>q.id===b.dataset.trip);step=0;renderTrip();$('tripTitle').setAttribute('tabindex','-1');$('tripTitle').focus()}});
 for(const [id,m] of [['prev',-1],['next',1]])$(id).addEventListener('click',()=>{step=Math.min(selected.steps.length-1,Math.max(0,step+m));renderTrip()});
 for(const id of ['now','later'])$(id).addEventListener('click',()=>{view=id;renderTraffic()});
 $('scale').addEventListener('click',()=>{const z=[1,1.3,1.6,2];zoomIndex=(zoomIndex+1)%z.length;document.documentElement.style.setProperty('--scale',z[zoomIndex]);$('scale').textContent='돋보기 · '+Math.round(z[zoomIndex]*100)+'%'});
 $('speak').addEventListener('click',()=>{if(!('speechSynthesis' in window)){$('voiceStatus').textContent='이 브라우저는 음성 안내를 지원하지 않아요.';return}const u=new SpeechSynthesisUtterance(selected.steps[step]);u.lang='ko-KR';u.rate=.86;u.onerror=()=>{$('voiceStatus').textContent='이 기기에서 한국어 음성을 재생하지 못했어요.'};speechSynthesis.cancel();speechSynthesis.speak(u)});
-$('grFree').addEventListener('click',()=>{$('budget').value='0';updateRank();});
+$('grFree').addEventListener('click',()=>{$('rankPerson').value='0';$('farePerson').value='0';$('budget').value='0';updateRank();});
+$('grFree65').addEventListener('click',()=>{$('rankPerson').value='1';$('farePerson').value='1';$('budget').value='0';updateRank();});
 $('grGarden').addEventListener('click',()=>{$('want').value='garden';updateRank();});
 $('grAll').addEventListener('click',()=>{$('budget').value='none';updateRank();});
 syncStations();updateRank();showWeather();loadGenrank();
