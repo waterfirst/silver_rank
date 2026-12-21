@@ -202,7 +202,7 @@ function drawGenrank(){
   msg.textContent=grState==='loading'?'GenRank.com 데이터 확인 중…':'API 값을 아직 받지 못했어요. 확인되지 않은 순위는 표시하지 않아요.';
   return;
  }
- msg.textContent='GenRank.com · 한국 관광 명소 · '+grData.weekStart+' 시작 주'+(grState==='ok'?'':' · 마지막 확인본');
+ msg.textContent='GenRank.com · 한국 관광 명소 · '+grData.weekStart+' 시작 주'+(grState==='ok'?' · API 확인본':' · 마지막 API 확인본');
  if(!grData.rows.length){msg.textContent+=' · 조회 범위 안에 실버랭크 코스와 이름이 일치하는 곳이 없어요.';return;}
  for(const r of grData.rows){
   const trip=trips.find(x=>x.id===r.id);if(!trip||!Number.isInteger(r.rank)||r.rank<1)continue;
@@ -220,13 +220,25 @@ function drawGenrank(){
  }
 }
 async function loadGenrank(){
+ let backup=null;
+ try{
+  const r=await fetch('./data/genrank-snapshot.json',{signal:AbortSignal.timeout(4500),cache:'no-store'});
+  const v=r.ok?await r.json():null;
+  if(v?.source==='GenRank.com'&&v.sourceUrl===grSource&&/^\d{4}-\d{2}-\d{2}$/.test(v.weekStart)&&Array.isArray(v.rows))backup=v;
+ }catch{}
+ if(backup){
+  grData=backup;
+  grState=Date.now()-Date.parse(backup.fetchedAt)<7*86400000?'ok':'stale';
+  drawGenrank();
+  if(grState==='ok')return;
+ }
  try{
   const cfg=await fetch('./weather-config.json',{signal:AbortSignal.timeout(4500),cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();});
   const base=new URL(cfg.origin);if(base.protocol!=='https:'||base.username||base.password)throw Error();
   const v=await fetch(new URL('/genrank',base),{signal:AbortSignal.timeout(14000),credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error();return r.json();});
   if(v.snapshot?.source!=='GenRank.com'||v.snapshot.sourceUrl!==grSource||!/^\d{4}-\d{2}-\d{2}$/.test(v.snapshot.weekStart)||!Array.isArray(v.snapshot.rows))throw Error();
   grData=v.snapshot;grState=v.status;
- }catch{grState='unavailable';}
+ }catch{grState=backup?'stale':'unavailable';}
  drawGenrank();
 }
 
