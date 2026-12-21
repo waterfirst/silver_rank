@@ -195,6 +195,11 @@ setInterval(()=>{if(!document.hidden)showWeather()},600000);
 
 const grSource='https://www.genrank.com/ko-kr/c/places-travel-attractions';
 let grData=null, grState='loading', grLocal=[];
+function grCard(x){
+ const r=grData?.rows?.find(q=>q.id===x.id&&Number.isInteger(q.rank)&&q.rank>=1);
+ if(r)return '<p class="quiet"><a href="'+grSource+'">GenRank.com 관광 명소 '+r.rank+'위</a> · API 확인본</p>';
+ return '<p class="quiet">이 코스의 GenRank.com 순위는 확인본에 없음</p>';
+}
 function drawGenrank(){
  const msg=$('genrankStatus'), target=$('genrankRows');
  target.replaceChildren();
@@ -229,7 +234,7 @@ async function loadGenrank(){
  if(backup){
   grData=backup;
   grState=Date.now()-Date.parse(backup.fetchedAt)<7*86400000?'ok':'stale';
-  drawGenrank();
+  updateRank();
   if(grState==='ok')return;
  }
  try{
@@ -239,7 +244,7 @@ async function loadGenrank(){
   if(v.snapshot?.source!=='GenRank.com'||v.snapshot.sourceUrl!==grSource||!/^\d{4}-\d{2}-\d{2}$/.test(v.snapshot.weekStart)||!Array.isArray(v.snapshot.rows))throw Error();
   grData=v.snapshot;grState=v.status;
  }catch{grState=backup?'stale':'unavailable';}
- drawGenrank();
+ updateRank();
 }
 
 function compareRanks(rows){
@@ -253,7 +258,7 @@ function compareRanks(rows){
 function updateRank(){const b=$('budget').value;let rows=ranking(liveFactors.weather,liveFactors.temp,$('want').value,$('easy').getAttribute('aria-pressed')==='true',b==='none'?null:Number(b));
  compareRanks(rows); const ok=rows.filter(o=>!o.over);grLocal=ok;drawGenrank();const head=ok[0]?.x.name;const change=!head?'입장료 한도에 맞는 확인된 후보 없음':prevRank&&head!==prevRank?'조건이 바뀌어 1위가 '+head+'로 바뀌었어요.':'현재 조건순 1위: '+head;
  $('change').textContent=change;prevRank=head??'';let rank=0;
- $('rank').innerHTML=rows.map(({x,over,reasons})=>'<article class="card changed"><span class="rank">'+(over?'한도 밖·미확인':(++rank)+'위')+'</span>'+photo(pictures[x.id]||pictures.onyang,'course-photo')+'<h3>'+x.name+'</h3><p><span class="badge">'+x.note+'</span></p>'+(x.id==='museum'?'<p class="quiet"><a href="https://www.genrank.com/ko-kr/w/2026-52/c/places-travel-attractions">GenRank.com · 2026-52주 공개 페이지 기준 2위</a></p>':'<p class="quiet">이 코스의 GenRank 공식 순위 미확인</p>')+'<p>'+ (reasons.join(' · ')||'기본 추천 순서')+'</p><p class="quiet">교통비·식사·추가 체험은 별도</p>'+feePill(x)+'<div class="row"><button data-trip="'+x.id+'" type="button">코스 보기</button><a href="'+x.source+'">공식 안내</a></div></article>').join('');
+ $('rank').innerHTML=rows.map(({x,over,reasons})=>'<article class="card changed"><span class="rank">'+(over?'한도 밖·미확인':(++rank)+'위')+'</span>'+photo(pictures[x.id]||pictures.onyang,'course-photo')+'<h3>'+x.name+'</h3><p><span class="badge">'+x.note+'</span></p>'+grCard(x)+'<p>'+ (reasons.join(' · ')||'기본 추천 순서')+'</p><p class="quiet">교통비·식사·추가 체험은 별도</p>'+feePill(x)+'<div class="row"><button data-trip="'+x.id+'" type="button">코스 보기</button><a href="'+x.source+'">공식 안내</a></div></article>').join('');
  if(ok.length&&(selected.id!==ok[0].x.id)){selected=ok[0].x;step=0}renderTrip();}
 function renderTrip(){ $('tripTitle').textContent=selected.name;$('map').innerHTML='<svg viewBox="0 0 310 195" role="img" aria-label="선택한 코스의 순서도"><path d="M25 32 L25 150" stroke="#32795e" stroke-width="6" stroke-linecap="round" fill="none"/>'+selected.nodes.map((x,i)=>{let y=32+59*i;return '<circle cx="25" cy="'+y+'" r="10" class="'+(i===step?'route-current':'route-node')+'"/><text x="46" y="'+(y+5)+'">'+x+'</text>'}).join('')+'</svg>' ;$('step').textContent=(step+1)+' / '+selected.steps.length+' · '+selected.steps[step];$('prev').disabled=step===0;$('next').disabled=step===selected.steps.length-1;$('voiceStatus').textContent='';renderTraffic();renderFood();renderJourney()}
 function renderTraffic(){
