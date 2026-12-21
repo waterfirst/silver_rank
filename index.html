@@ -16,36 +16,35 @@ header{padding:0;border:0;background:#173e30;color:white;border-radius:1rem;over
 .album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.52rem;margin-top:.5rem}.album figure{margin:0}.album img{width:100%;height:6.8rem;object-fit:cover;border-radius:.5rem;background:#c8d8c6}.album figcaption{font-size:.68rem;overflow-wrap:anywhere}.snap{animation:snap .48s ease both}.rank-line{stroke-dasharray:1;animation:drawrank .6s ease both}@keyframes drawrank{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes snap{from{opacity:.4;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){header{grid-template-columns:1fr}.hero-cover{min-height:7rem}.train{grid-template-columns:repeat(5,minmax(0,1fr))}.album{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.chartwrap{display:none}.mast h1{font-size:1.8rem}}
 @media(prefers-reduced-motion:reduce){.snap{animation:none!important}svg animate{display:none}}
+.foodArt{display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#deebdd,#f5e8d0);min-height:106px;font-size:64px;color:#2a5f4a}#foodCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.75rem}#foodCards .card{margin:0}#foodLinks a,#food a{overflow-wrap:anywhere}
 </style></head><body><main><header><div class="hero-copy"><div class="mast"><div><span class="tag">SilverRank · 공공데이터</span><h1>오늘은 편하게 나가요</h1></div><button id="scale" type="button" aria-label="글씨 크기 변경">돋보기 · 100%</button></div><p>덜 걷고, 덜 서고, 예산에 맞춰 고르는 나들이.</p></div><figure class="hero-cover"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG/1920px-Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG" alt="동작역으로 들어오는 서울 지하철 4호선 열차"><figcaption>동작역 4호선 · <a href="https://commons.wikimedia.org/wiki/File:Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG">Mtattrain / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure></header>
-<p class="note"><b>공공데이터 모드:</b> 아래 혼잡 히트맵은 서울교통공사의 2026년 9월 평일 집계입니다. 지금 열차의 혼잡도·기상청 실황·예보는 승인된 자료가 들어오기 전까지 표시하지 않습니다. 코스 순서는 선택 조건을 반영한 서비스 제안이지 실측 접근성 순위가 아닙니다.</p><section class="panel" id="weatherLive"><h2>기상청 실황과 단기예보</h2><p id="weatherData" role="status">조회 상태 확인 중</p><p><a href="https://www.data.go.kr/data/15084084/openapi.do">기상청 원자료</a> · <button id="weatherReload" type="button">다시 확인</button></p></section>
-<section id="visual" class="panel"><div class="vtop"><div><h2>비가 오면, 어디가 1위로 올라올까?</h2><p class="quiet">왼쪽은 맑은 날 기본 조건, 오른쪽은 지금 고른 조건이야.</p></div><button id="playVisual" type="button" aria-pressed="false">순위 변화 재생</button></div><div id="chartwrap" class="chartwrap"></div><div id="rankcompare" class="compare"></div><p class="cfoot" id="comparewhy" role="status"></p></section><section class="panel"><h2>나들이 조건 고르기</h2><div class="controls">
-<label>날씨<select id="weather"><option value="clear">맑음</option><option value="rain">비 오는 날</option><option value="snow">눈 오는 날</option></select></label>
-<label>기온<select id="temp"><option value="mild">보통</option><option value="cold">추운 날</option><option value="hot">더운 날</option></select></label>
-<label>나들이 관심사<select id="want"><option value="any">아무거나 좋아요</option><option value="warm">따뜻한 온천</option><option value="museum">실내 전시</option><option value="market">시장 구경</option></select></label>
+<p class="note"><b>공공데이터 모드:</b> 아래 혼잡 히트맵은 서울교통공사의 2026년 9월 평일 집계입니다. 지금 열차의 혼잡도·기상청 실황·예보는 승인된 자료가 들어오기 전까지 표시하지 않습니다. 코스 순서는 선택 조건을 반영한 서비스 제안이지 실측 접근성 순위가 아닙니다.</p><section class="panel" id="weatherLive"><h2>기상청 실황과 단기예보</h2><p id="weatherData" role="status">조회 상태 확인 중</p><p id="weatherForecast"></p><p id="shortForecast"></p><button id="useLocation" type="button">내 위치 사용</button><p id="locationState" class="quiet">위치를 허용하지 않으면 서울 국립중앙박물관 기준으로 안내해요.</p><p><a href="https://apihub.kma.go.kr/apiList.do?seqApi=10">기상청 원자료</a> · <button id="weatherReload" type="button">다시 확인</button></p></section>
+<section id="visual" class="panel"><div class="vtop"><div><h2>오늘 조건에 맞는 나들이</h2><p class="quiet">왼쪽은 기본 순위, 오른쪽은 확인된 날씨와 관심사를 반영한 순위예요.</p></div><button id="playVisual" type="button" aria-pressed="false">순위 변화 재생</button></div><div id="chartwrap" class="chartwrap"></div><div id="rankcompare" class="compare"></div><p class="cfoot" id="comparewhy" role="status"></p></section><section class="panel"><h2>나들이 조건 고르기</h2><div class="controls">
+<label>나들이 관심사<select id="want"><option value="any">아무거나 좋아요</option><option value="warm">따뜻한 온천</option><option value="museum">실내 전시</option><option value="market">시장 구경·먹거리</option><option value="walk">공원 산책</option><option value="history">궁궐·역사</option><option value="craft">공예·전통</option><option value="garden">식물원·온실</option></select></label>
 <label>예산<select id="budget"><option value="none">제한 없음</option><option value="10000">1만원 이내</option><option value="20000">2만원 이내</option></select></label>
-</div><p><button id="easy" aria-pressed="false" type="button">걷기 부담 줄이기</button> <button id="raincase" type="button">비 오는 날로 비교</button></p><p id="change" role="status"></p></section>
+</div><p><button id="easy" aria-pressed="false" type="button">걷기 부담 줄이기</button></p><p id="change" role="status"></p></section>
 <div class="layout"><section><h2>오늘 갈 곳 <span class="quiet">· 선택 조건순</span></h2><div id="rank"></div></section>
 <section class="panel" id="trip"><h2 id="tripTitle">선택한 코스</h2><p class="quiet">경로 개념도 · 실측 거리·무계단 연결 확인 전</p><div id="map" class="map"></div><h3>다음 한 걸음</h3><p class="step" id="step" aria-live="polite"></p><div class="row"><button id="prev" type="button">이전</button><button id="next" type="button">다음</button><button id="speak" type="button">읽어줘</button></div><p class="quiet" id="voiceStatus" role="status"></p></section></div>
-<section class="panel"><h2>덜 붐비는 때 찾기</h2><div class="row"><button id="now" type="button" aria-pressed="false">지금 갈래</button><button id="later" type="button" aria-pressed="true">나중에 갈래</button></div><div id="traffic"></div></section>
+<section class="panel" id="food"><h2>코스 주변 식당</h2><div id="foodCards" role="region" aria-label="코스 주변 식당"></div><p><a id="courseMap" href="https://map.naver.com/">코스 주변 식당 지도</a> · <a id="nearMap" href="https://maps.google.com/" hidden>내 위치 주변 식당 지도</a></p><p class="quiet">영업 중 여부, 가격, 무계단 출입은 방문 전에 확인해 주세요.</p></section><section class="panel"><h2>덜 붐비는 때 찾기</h2><div class="row"><button id="now" type="button" aria-pressed="false">지금 갈래</button><button id="later" type="button" aria-pressed="true">나중에 갈래</button></div><div id="traffic"></div></section>
 <section class="panel"><h2>나들이 풍경</h2><p class="quiet">장소를 알아보기 위한 현장 사진이야. 오늘의 영업·혼잡 상태를 보여주는 사진은 아니야.</p><div class="album" id="album"></div></section><details><summary>데이터 출처와 시제품 한계</summary><ul>
 <li><a href="https://www.genrank.com/ko-kr/c/places-travel-attractions">GenRank.com 관광 명소</a> · 공개 출처. 박물관의 공개 에디션 확인값과 이 화면의 조건순 추천은 서로 다른 지표입니다; 인증 API 자동 업데이트는 대기 중.</li>
 <li><a href="https://www.data.go.kr/data/15179296/openapi.do">서울교통공사 실시간 열차 혼잡도</a> · 공식 지원 2·4·5·7호선. 현재 미연동.</li>
 <li><a href="https://www.data.go.kr/data/15167486/fileData.do">4호선 신조 전동차 칸별 과거 혼잡도</a> · 이 시리즈 자료는 현재 화면에 사용하지 않습니다.</li>
 <li><a href="https://www.data.go.kr/data/15130556/fileData.do">국토교통부 환승 이동경로</a> · 빠른 환승 위치와 엘리베이터가 가까운 칸은 다를 수 있음.</li>
-<li><a href="https://www.data.go.kr/data/15084084/openapi.do">기상청 실황·단기예보</a> · 수동 날씨 선택과 공식 API 관측을 분리합니다.</li>
+<li><a href="https://apihub.kma.go.kr/apiList.do?seqApi=10">기상청 실황·단기예보</a> · 관측과 예보를 분리하며 기상 격자만 조회합니다.</li>
 </ul></details><noscript>HTML을 브라우저에서 열어 JavaScript를 활성화하면 시제품을 조작할 수 있어.</noscript></main>
 <script>
 const trips=[
  {id:'onyang',name:'온양온천시장과 온천',category:'warm',outdoor:3,walk:3,base:0,source:'https://access.visitkorea.or.kr/cos/detail.do?cotId=911c4a93-6762-4a18-8f7c-3883bb71ec8d',nodes:['온양온천역','온양온천시장','온천탕 후보'],steps:['온양온천역 도착 후 이용할 출구를 공식 역 안내에서 확인해요.','시장 안에서 쉬어 갈 곳을 먼저 정해요.','탕에 가기 전 출입통로와 당일 이용 요금을 확인해요.'],note:'1호선 칸별 실시간 미표시'},
  {id:'museum',name:'국립중앙박물관 상설전시',category:'museum',outdoor:1,walk:1,base:1,source:'https://www.museum.go.kr/MUSEUM/contents/M0106010000.do?menuId=subway-map',nodes:['이촌역','박물관 연결 통로 확인','국립중앙박물관'],steps:['이촌역에서 박물관 방향 안내 표지를 찾아요.','승강기 가동과 연결 통로는 공식 역·박물관 안내에서 확인해요.','상설전시 이용 시간과 쉬어 갈 곳을 확인해요.'],note:'4호선 데모 대상'},
- {id:'market',name:'온양온천시장 한 끼',category:'market',outdoor:2,walk:2,base:2,source:'https://www.asan.go.kr/main/cms/?no=286',nodes:['온양온천역','온양온천시장','역으로 돌아오기'],steps:['온양온천역에서 시장 안내를 확인해요.','시장 안에서 앉아 쉴 수 있는 곳을 살펴봐요.','귀가 열차 시간을 공식 안내에서 확인해요.'],note:'1호선 칸별 실시간 미표시'}
+ {id:'market',name:'온양온천시장 한 끼',category:'market',outdoor:2,walk:2,base:2,source:'https://www.asan.go.kr/main/cms/?no=286',nodes:['온양온천역','온양온천시장','역으로 돌아오기'],steps:['온양온천역에서 시장 안내를 확인해요.','시장 안에서 앉아 쉴 수 있는 곳을 살펴봐요.','귀가 열차 시간을 공식 안내에서 확인해요.'],note:'1호선 칸별 실시간 미표시'},{"id":"craft","name":"서울공예박물관","category":"craft","icon":"✺","outdoor":1,"walk":1,"base":3,"source":"https://craftmuseum.seoul.go.kr/preview/visit","nodes":["안국역","서울공예박물관","전시동"],"steps":["안국역에서 박물관 방향을 확인해요.","안내데스크에서 열려 있는 전시동을 확인해요.","도자기나 직물 전시부터 골라요."],"note":"전통 공예 · 실내 전시"},{"id":"forest","name":"서울숲 짧은 산책","category":"walk","icon":"♧","outdoor":4,"walk":3,"base":4,"source":"https://parks.seoul.go.kr/park/detailView.do?pIdx=5","nodes":["서울숲역","서울숲 입구","입구 주변 쉼터"],"steps":["서울숲역에서 공원 방향을 확인해요.","입구 가까운 구간만 골라 걸어요.","돌아오기 전에 쉼터에서 쉬어요."],"note":"야외 산책 · 수인분당선"},{"id":"palace","name":"덕수궁 궁궐 산책","category":"history","icon":"▤","outdoor":3,"walk":2,"base":5,"source":"https://royal.cha.go.kr/ROYAL/contents/R707000000.do?schGroupCode=dsg","nodes":["시청역","대한문","중화전 앞"],"steps":["시청역에서 덕수궁 방향을 확인해요.","대한문에서 입장·관람 동선을 확인해요.","중화전 앞까지 걷고 상황에 따라 돌아와요."],"note":"궁궐·역사 · 야외"},{"id":"garden","name":"서울식물원 온실","category":"garden","icon":"❋","outdoor":2,"walk":2,"base":6,"source":"https://botanicpark.seoul.go.kr/","nodes":["마곡나루역","서울식물원","식물문화센터 온실"],"steps":["마곡나루역에서 식물원 방향을 확인해요.","온실까지 이동거리와 개관 여부를 확인해요.","온실을 둘러보고 중간에 쉬어가요."],"note":"실내 온실 · 식물 관람"}
 ];
 function ranking(w,temp,want,easy,budget){return trips.map(x=>{
  const reasons=[]; let score=x.base;
- if(w!=='clear'){score+=x.outdoor*3;reasons.push(x.outdoor===1?'실내 비중이 높은 예시':'야외 구간이 있는 예시')}
- if(temp!=='mild'){score+=x.outdoor*2;reasons.push('기온 조건에 야외 노출 반영')}
+ if(w==='rain'||w==='snow'){score+=x.outdoor*3;reasons.push(x.outdoor===1?'실내 비중이 높은 예시':'야외 구간이 있는 예시')}
+ if(temp==='cold'||temp==='hot'){score+=x.outdoor*2;reasons.push('기온 조건에 야외 노출 반영')}
  if(easy){score+=x.walk*2;reasons.push(x.walk===1?'걷기 부담이 낮은 예시':'보행 연결 확인 필요')}
- if(want!=='any'&&want===x.category){score-=2;reasons.push('원하는 활동에 해당')}
+ if(want!=='any'&&want===x.category){score-=30;reasons.push('고른 관심사에 해당')}
  const over=budget>0;if(over)reasons.unshift('공식 총비용을 확인하지 못해 예산 충족 여부 보류');
  return {x,score,over,reasons};
  }).sort((a,b)=>Number(a.over)-Number(b.over)||a.score-b.score||a.x.base-b.x.base)}
@@ -54,42 +53,104 @@ const pictures={
  museum:{title:'국립중앙박물관 외관',alt:'넓은 계단과 회랑이 보이는 국립중앙박물관 건물 외관',person:'Tristan Surtel',file:'https://commons.wikimedia.org/wiki/File:National_Museum_of_Korea_exterior.jpg',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/National_Museum_of_Korea_exterior.jpg/1280px-National_Museum_of_Korea_exterior.jpg'},
  train:{title:'동작역 4호선 열차',alt:'동작역에 진입하는 파란색 서울 4호선 열차',person:'Mtattrain',file:'https://commons.wikimedia.org/wiki/File:Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG/1920px-Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG'}
 };
-const hues={onyang:'#a24f2d',museum:'#186a54',market:'#655393'};
+const hues={craft:'#2b7284',forest:'#326439',palace:'#a95046',garden:'#706130',onyang:'#a24f2d',museum:'#186a54',market:'#655393'};
 const photo=(im,cls='')=>'<figure class="'+cls+'"><img loading="lazy" src="'+im.src+'" alt="'+im.alt+'"><figcaption>'+im.title+' · <a href="'+im.file+'">'+im.person+' / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>';
 if(typeof module!=='undefined')module.exports={ranking};
 if(typeof document!=='undefined'){
-const $=s=>document.getElementById(s);let selected=trips[0],step=0,view='later',prevRank='',zoomIndex=0,timer=null;
+const $=s=>document.getElementById(s);
+const foodDirectory={"museum":[["국립중앙박물관 푸드코트","박물관 내부 · 한식·분식 등","https://www.museum.go.kr/MUSEUM/contents/M0103050200.do"],["거울못 식당","박물관 호수 옆 · 피자·파스타","https://www.museum.go.kr/MUSEUM/contents/M0103050200.do"]],"onyang":[["홍두깨칼국수","온양온천시장 안 · 칼국수","https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=c36d07d8-bb43-4073-aec9-df1a2b5d5481"]]};
+function renderFood(){
+ const items=foodDirectory[selected.id==='market'?'onyang':selected.id]||[];
+ $('courseMap').href='https://map.naver.com/p/search/'+encodeURIComponent(selected.name+' 음식점');
+ const dest=$('foodCards');dest.replaceChildren();
+ if(!items.length){dest.textContent='이 코스는 공식 출처로 확인한 식당 목록이 아직 없어요. 아래 지도에서 주변을 찾을 수 있어요.';return}
+ for(const [name,detail,url] of items){
+   const card=document.createElement('article');card.className='card';
+   const h=document.createElement('h3');h.textContent=name;
+   const p=document.createElement('p');p.textContent=detail;
+   const a=document.createElement('a');a.textContent='공식 정보 보기';a.href=url;
+   card.append(h,p,a);dest.append(card);
+ }
+}
+let selected=trips[0],step=0,view='later',prevRank='',zoomIndex=0,timer=null;
 $('album').innerHTML=Object.values(pictures).map(im=>photo(im)).join('');
 const observed=[["서울역", "상선", [8.9, 21.2, 22.7, 41.3, 72.1, 76.6, 92.8, 65.2, 59, 46.7, 51.2, 36.1, 39.1, 32.1, 47.5, 38.9, 32.9, 30.2, 26, 28.4, 29.2, 27.1, 29.1, 30.6, 40, 44.4, 46.5, 28.5, 27.4, 18.3, 17.9, 19.3, 16, 16.4, 17.2, 13.6, 8.9, 7.1, 1.6]], ["서울역", "하선", [11.5, 11.2, 16.4, 22.4, 40.2, 41.4, 27.2, 28.5, 25.7, 21.1, 18.8, 24.2, 26.7, 27.8, 28.9, 35, 31.9, 40.7, 34.7, 48.2, 61.1, 53.7, 53.8, 80.5, 81.8, 124.4, 72.7, 49.3, 42.6, 40.5, 40.4, 42.5, 38.6, 38.6, 31, 18.6, 13.7, 9.7, 0]], ["시청", "상선", [7.3, 15.8, 18.2, 30.6, 54.8, 61.8, 60.5, 52.4, 50.2, 37.8, 45.1, 35, 35.5, 28.4, 39.9, 39.8, 29.8, 32.8, 24.7, 30.6, 30, 28.8, 31.7, 35.1, 45, 57.8, 55.2, 34.9, 31.3, 21.8, 22.1, 22.3, 21.1, 20.7, 20, 17.8, 10.2, 7.5, 1.6]]];
 const histSource='https://www.data.go.kr/data/15071311/fileData.do';
 const state={station:'서울역',dir:'하선'};
-let lastSnapshot=null;
 function currentStamp(iso,limit){const ms=Date.parse(iso);const age=Date.now()-ms;return Number.isFinite(ms)&&age>=-60000&&age<=limit}
 function fetchSnapshot(){return fetch('./data/live.json',{cache:'no-store',signal:AbortSignal.timeout(6500)}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()});}
-function showWeather(){
- $('weatherData').textContent='최신 공공데이터 확인 중…';
- fetchSnapshot().then(v=>{lastSnapshot=v;const w=v.weather;const valid=w&&Number.isFinite(w.tempC)&&currentStamp(w.observedAt,2*3600000);
- if(!valid){$('weatherData').textContent='기상청 최신 실황 없음 · 승인 키 미설정 또는 자료 갱신 지연';return}
- const f=Array.isArray(w.forecast)?w.forecast.find(q=>currentStamp(q.validAt,86400000)===false&&Date.parse(q.validAt)>Date.now()):null;
- $('weatherData').textContent=w.area+' 격자 '+w.tempC.toFixed(1)+'°C · 관측 '+new Date(w.observedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+(typeof w.rain==='number'?' · 1시간 강수 '+w.rain+'mm':'')+(f?' · 다음 예보 '+f.tempC+'°C':'');
- }).catch(()=>{$('weatherData').textContent='기상청 최신 실황 미연결 · 화면의 날씨 선택은 수동 비교입니다.'});
+let liveFactors={weather:'unknown',temp:'unknown'}, weatherRequest=0;
+function dfsGrid(latitude,longitude){
+ const r=Math.PI/180, r1=30*r,r2=60*r, lat=latitude*r;
+ const sn=Math.log(Math.cos(r1)/Math.cos(r2))/Math.log(Math.tan(Math.PI/4+r2/2)/Math.tan(Math.PI/4+r1/2));
+ const sf=Math.pow(Math.tan(Math.PI/4+r1/2),sn)*Math.cos(r1)/sn;
+ const ra=6371.00877/5*sf/Math.pow(Math.tan(Math.PI/4+lat/2),sn);
+ const ro=6371.00877/5*sf/Math.pow(Math.tan(Math.PI/4+38*r/2),sn);
+ const theta=(longitude-126)*r*sn;
+ return {nx:Math.floor(ra*Math.sin(theta)+43+.5),ny:Math.floor(ro-ra*Math.cos(theta)+136+.5)};
 }
+let center={lat:37.5240,lon:126.9804, label:'서울 국립중앙박물관 기준'};
+async function getWeather(grid){
+ const api=await fetch('./weather-config.json',{cache:'no-store',signal:AbortSignal.timeout(3500)}).then(r=>r.ok?r.json():null).catch(()=>null);
+ if(api?.origin) {
+  const u=new URL(api.origin);
+  if(u.protocol!=='https:'||u.username||u.password)throw Error('unsafe');
+  const url=new URL('/weather',u.origin);url.search=new URLSearchParams(grid);
+  return fetch(url,{signal:AbortSignal.timeout(17000),credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()});
+ }
+ return fetchSnapshot();
+}
+function ztime(value){return new Date(value).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Seoul'});}
+async function showWeather(){
+ const run=++weatherRequest, grid=dfsGrid(center.lat,center.lon);
+ $('weatherData').textContent=center.label+' · 현재 시각의 기상청 관측값 확인 중…';
+ try {
+  const v=await getWeather(grid); if(run!==weatherRequest)return;
+  const w=v.weather; if(!w||w.nx!==grid.nx||w.ny!==grid.ny||!Number.isFinite(w.tempC)||!currentStamp(w.observedAt,2*3600000))throw Error('unavailable');
+  liveFactors={weather:w.sky,temp:w.tempC<=5?'cold':w.tempC>=28?'hot':'mild'};
+  const sky={dry:'강수 없음',rain:'비',snow:'눈·진눈깨비'}[w.sky]||'강수 상태 미확인';
+  $('weatherData').textContent=center.label+' · '+w.tempC.toFixed(1)+'°C · '+sky+' · '+ztime(w.observedAt)+' 관측';
+  const now=Date.now(), next=Array.isArray(w.forecast)?w.forecast.filter(q=>Number.isFinite(q.tempC)&&Date.parse(q.validAt)>now&&Date.parse(q.validAt)<now+86400000):[];
+  $('weatherForecast').textContent=next.length?'초단기예보: '+next.map(q=>ztime(q.validAt)+' '+q.tempC+'°C'+(q.sky==='rain'?' 비':q.sky==='snow'?' 눈':'' )).join(' · '):'유효한 초단기예보는 아직 없어요.';
+  const hours=Array.isArray(w.shortForecast)?w.shortForecast.filter(q=>Number.isFinite(q.tempC)&&Date.parse(q.validAt)>now).slice(0,12).filter((_,i)=>i%3===0):[];
+  $('shortForecast').textContent=hours.length?'단기예보: '+hours.map(q=>ztime(q.validAt)+' '+q.tempC+'°C').join(' · '):'유효한 단기예보는 아직 없어요.';
+ }catch{
+  if(run!==weatherRequest)return;
+  liveFactors={weather:'unknown',temp:'unknown'};
+  $('weatherData').textContent=center.label+' · 기상청 최신 관측값을 아직 받지 못했어요. 날씨·기온을 가정하지 않아요.';
+  $('weatherForecast').textContent=''; $('shortForecast').textContent='';
+ }
+ if(run===weatherRequest)updateRank();
+}
+function usePosition(){
+ if(!navigator.geolocation){$('locationState').textContent='이 브라우저는 내 위치를 사용할 수 없어요.';return}
+ navigator.geolocation.getCurrentPosition(({coords})=>{
+  if(coords.latitude<32||coords.latitude>39||coords.longitude<123||coords.longitude>133){$('locationState').textContent='국내 기상 격자만 지원해요. 기본 지역을 유지해요.';return}
+  center={lat:coords.latitude,lon:coords.longitude,label:'내 위치 주변'};
+  $('locationState').textContent='내 위치를 이 페이지에서만 사용해요. 날씨 서버에는 기상 격자 번호만 보내요.';
+  const m=$('nearMap');m.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('음식점 '+center.lat.toFixed(3)+','+center.lon.toFixed(3));m.hidden=false;
+  showWeather();
+ },()=>{$('locationState').textContent='위치를 받지 못했어요. 박물관 기준 지역을 유지해요.';},{enableHighAccuracy:false,timeout:7000,maximumAge:300000});
+}
+$('useLocation').addEventListener('click',usePosition);
 $('weatherReload').addEventListener('click',showWeather);
+globalThis.navigator?.permissions?.query({name:'geolocation'}).then(p=>{if(p.state==='granted')usePosition()}).catch(()=>{});
+setInterval(()=>{if(!document.hidden)showWeather()},600000);
 
 function compareRanks(rows){
- const before=ranking('clear','mild','any',false,0);let p=rows.filter(z=>!z.over),labels=['맑은 날 · 기본 조건','지금 고른 조건'];
+ const before=ranking('unknown','unknown','any',false,0).slice(0,3);let p=rows.filter(z=>!z.over).slice(0,3),labels=['날씨 미반영 · 기본 조건','현재 날씨·관심사'];
  const col=(items,j)=>'<div><span class="cLabel">'+labels[j]+'</span>'+ (items.length?items.map(({x},i)=>'<div class="entry snap" style="--route:'+hues[x.id]+';animation-delay:'+i*65+'ms"><b>'+(i+1)+'</b>'+x.name+'</div>').join(''):'<p>예산 안 후보 없음</p>')+'</div>';
  $('rankcompare').innerHTML=col(before,0)+col(p,1);
  const y=i=>34+51*i;const lines=before.map(({x},i)=>{let j=p.findIndex(q=>q.x.id===x.id);if(j<0)return '';const a=y(i),b=y(j),color=hues[x.id];return '<path d="M 120 '+a+' C 220 '+a+', 290 '+b+', 390 '+b+'" fill="none" stroke="'+color+'" stroke-width="5" stroke-linecap="round" pathLength="1" class="rank-line"/><circle cx="120" cy="'+a+'" r="7" fill="'+color+'"/><circle cx="390" cy="'+b+'" r="7" fill="'+color+'"/><text x="99" y="'+(a+6)+'" text-anchor="end">'+(i+1)+'위</text><text x="410" y="'+(b+6)+'">'+(j+1)+'위</text>'}).join('');
- $('chartwrap').innerHTML=p.length?'<svg viewBox="0 0 510 164" role="img" aria-label="맑은 날에서 선택 조건까지 순위가 바뀌는 선 그래프"><rect x="65" y="10" width="383" height="141" rx="16" fill="#edf2e9"/><g font-size="16" fill="#18392d" font-weight="700">'+lines+'</g></svg>':'';
- $('comparewhy').textContent=p.length&&p[0].x.id!==before[0].x.id?'조건순 1위가 '+p[0].x.name+'로 바뀌었어요. '+p[0].reasons.join(' · '):p.length?'같은 곳이 조건순 1위예요. 비 오는 날을 재생해 비교해 보세요.':'현재 선택한 예산 안에는 시연 후보가 없어요.';
+ $('chartwrap').innerHTML=p.length?'<svg viewBox="0 0 510 164" role="img" aria-label="기본 조건에서 현재 추천까지 순위가 바뀌는 선 그래프"><rect x="65" y="10" width="383" height="141" rx="16" fill="#edf2e9"/><g font-size="16" fill="#18392d" font-weight="700">'+lines+'</g></svg>':'';
+ $('comparewhy').textContent=p.length&&p[0].x.id!==before[0].x.id?'조건순 1위가 '+p[0].x.name+'로 바뀌었어요. '+p[0].reasons.join(' · '):p.length?'같은 곳이 조건순 1위예요.':'현재 선택한 예산 안에는 시연 후보가 없어요.';
 }
-function updateRank(){const b=$('budget').value;let rows=ranking($('weather').value,$('temp').value,$('want').value,$('easy').getAttribute('aria-pressed')==='true',b==='none'?0:Number(b));
+function updateRank(){const b=$('budget').value;let rows=ranking(liveFactors.weather,liveFactors.temp,$('want').value,$('easy').getAttribute('aria-pressed')==='true',b==='none'?0:Number(b));
  compareRanks(rows); const ok=rows.filter(o=>!o.over);const head=ok[0]?.x.name;const change=!head?'요금이 확인된 후보 없음':prevRank&&head!==prevRank?'조건이 바뀌어 1위가 '+head+'로 바뀌었어요.':'현재 조건순 1위: '+head;
  $('change').textContent=change;prevRank=head??'';let rank=0;
- $('rank').innerHTML=rows.map(({x,over,reasons})=>'<article class="card changed"><span class="rank">'+(over?'요금 미확인':(++rank)+'위')+'</span>'+photo(x.id==='museum'?pictures.museum:pictures.onyang,'course-photo')+'<h3>'+x.name+'</h3><p><span class="badge">'+x.note+'</span></p>'+(x.id==='museum'?'<p class="quiet"><a href="https://www.genrank.com/ko-kr/w/2026-52/c/places-travel-attractions">GenRank 관광 명소 · 2026-52주 공개 2위</a></p>':'<p class="quiet">이 코스의 GenRank 공식 순위 미확인</p>')+'<p>'+ (reasons.join(' · ')||'기본 추천 순서')+'</p><p class="quiet">왕복 교통비·식사·입장료 총액은 확인 필요</p><div class="row"><button data-trip="'+x.id+'" type="button">코스 보기</button><a href="'+x.source+'">공식 안내</a></div></article>').join('');
+ $('rank').innerHTML=rows.map(({x,over,reasons})=>'<article class="card changed"><span class="rank">'+(over?'요금 미확인':(++rank)+'위')+'</span>'+(x.id==='museum'?photo(pictures.museum,'course-photo'):['onyang','market'].includes(x.id)?photo(pictures.onyang,'course-photo'):'<div class="foodArt" aria-hidden="true">'+x.icon+'</div>')+'<h3>'+x.name+'</h3><p><span class="badge">'+x.note+'</span></p>'+(x.id==='museum'?'<p class="quiet"><a href="https://www.genrank.com/ko-kr/w/2026-52/c/places-travel-attractions">GenRank 관광 명소 · 2026-52주 공개 2위</a></p>':'<p class="quiet">이 코스의 GenRank 공식 순위 미확인</p>')+'<p>'+ (reasons.join(' · ')||'기본 추천 순서')+'</p><p class="quiet">왕복 교통비·식사·입장료 총액은 확인 필요</p><div class="row"><button data-trip="'+x.id+'" type="button">코스 보기</button><a href="'+x.source+'">공식 안내</a></div></article>').join('');
  if(ok.length&&(selected.id!==ok[0].x.id)){selected=ok[0].x;step=0}renderTrip();}
-function renderTrip(){ $('tripTitle').textContent=selected.name;$('map').innerHTML='<svg viewBox="0 0 310 195" role="img" aria-label="선택한 코스의 순서도"><path d="M25 32 L25 150" stroke="#32795e" stroke-width="6" stroke-linecap="round" fill="none"/>'+selected.nodes.map((x,i)=>{let y=32+59*i;return '<circle cx="25" cy="'+y+'" r="10" class="'+(i===step?'route-current':'route-node')+'"/><text x="46" y="'+(y+5)+'">'+x+'</text>'}).join('')+'</svg>' ;$('step').textContent=(step+1)+' / '+selected.steps.length+' · '+selected.steps[step];$('prev').disabled=step===0;$('next').disabled=step===selected.steps.length-1;$('voiceStatus').textContent='';renderTraffic()}
+function renderTrip(){ $('tripTitle').textContent=selected.name;$('map').innerHTML='<svg viewBox="0 0 310 195" role="img" aria-label="선택한 코스의 순서도"><path d="M25 32 L25 150" stroke="#32795e" stroke-width="6" stroke-linecap="round" fill="none"/>'+selected.nodes.map((x,i)=>{let y=32+59*i;return '<circle cx="25" cy="'+y+'" r="10" class="'+(i===step?'route-current':'route-node')+'"/><text x="46" y="'+(y+5)+'">'+x+'</text>'}).join('')+'</svg>' ;$('step').textContent=(step+1)+' / '+selected.steps.length+' · '+selected.steps[step];$('prev').disabled=step===0;$('next').disabled=step===selected.steps.length-1;$('voiceStatus').textContent='';renderTraffic();renderFood()}
 function renderTraffic(){
  $('now').setAttribute('aria-pressed',String(view==='now'));$('later').setAttribute('aria-pressed',String(view==='later'));
  if(view==='now'){
@@ -113,14 +174,7 @@ function drawViz(){
  const best=slots.reduce((a,b)=>a.pct<=b.pct?a:b);
  $('viz').innerHTML='<h3>'+row[0]+' '+row[1]+' · 30분 평균 혼잡도</h3><p>표시된 08~20시 중 가장 낮은 구간: <b>'+best.label+' 시작 · '+best.pct.toFixed(1)+'%</b>. 빈 좌석 수는 알 수 없습니다.</p><div class="heat">'+slots.map(q=>'<div class="cell '+(q.pct>=80?'high':q.pct>=45?'mid':'low')+'">'+q.label+'<br><strong>'+q.pct.toFixed(1)+'%</strong></div>').join('')+'</div><p class="quiet">색상은 이 차트의 구간 구분(45% 미만 / 45~80% 미만 / 80% 이상)이며 안전 판정이 아닙니다. 주말·계절·날씨별 집계는 확인자료 없음.</p>';
 }
-$('playVisual').addEventListener('click',()=>{
- if(timer){clearTimeout(timer);timer=null;$('playVisual').textContent='순위 변화 재생';$('playVisual').setAttribute('aria-pressed','false');return}
- const b=$('playVisual');b.setAttribute('aria-pressed','true');b.textContent='재생 중 · 멈추기';$('weather').value='clear';$('temp').value='mild';$('want').value='any';$('budget').value='none';$('easy').setAttribute('aria-pressed','false');updateRank();
- timer=setTimeout(()=>{$('weather').value='rain';updateRank();timer=null;b.textContent='순위 변화 다시 재생';b.setAttribute('aria-pressed','false')},800)
-});
-for(const x of ['weather','temp','want','budget'])$(x).addEventListener('change',updateRank);
-$('easy').addEventListener('click',()=>{$('easy').setAttribute('aria-pressed',String($('easy').getAttribute('aria-pressed')!=='true'));updateRank()});
-$('raincase').addEventListener('click',()=>{$('weather').value='rain';updateRank()});
+$('playVisual').addEventListener('click',updateRank);
 $('rank').addEventListener('click',e=>{const b=e.target.closest('[data-trip]');if(b){selected=trips.find(q=>q.id===b.dataset.trip);step=0;renderTrip();$('tripTitle').setAttribute('tabindex','-1');$('tripTitle').focus()}});
 for(const [id,m] of [['prev',-1],['next',1]])$(id).addEventListener('click',()=>{step=Math.min(selected.steps.length-1,Math.max(0,step+m));renderTrip()});
 for(const id of ['now','later'])$(id).addEventListener('click',()=>{view=id;renderTraffic()});
