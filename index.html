@@ -20,12 +20,14 @@ header{padding:0;border:0;background:#173e30;color:white;border-radius:1rem;over
 #railFilters input{min-width:0;width:100%;font:inherit;border:1px solid #a1b2a7;border-radius:12px;padding:12px;background:#fff;color:#17382c}#railScope{font-weight:700}
 #routeOrigin{display:block;width:min(100%,32rem);margin:.5rem 0 1rem;padding:.85rem;font:inherit;border:1px solid #9db4a7;border-radius:10px}#journey .row{flex-wrap:wrap}.routeAction{display:inline-block;background:#1b6049;color:white;border-radius:12px;font-weight:800;padding:.75rem 1rem}
 .fee-pill{background:#eef2db;border:1px solid #d3dfbb;padding:.65em .85em;border-radius:12px;color:#24452d}.cost-grid,.mode-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.75rem}.cost-grid article,.mode-guide>div{background:#f3f7f0;border:1px solid #dae5d6;border-radius:14px;padding:1rem}.mode-guide{margin:.75rem 0 1rem}.mode-guide p{margin:.4em 0}.fare-fields{margin:1rem 0}.fare-fields input{min-width:0;width:100%;font:inherit;padding:.75rem;border:1px solid #9db4a7;border-radius:12px}.album{grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
+.gr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1rem}.gr-item{background:#f0f5eb;border:1px solid #d2dfcc;border-radius:16px;padding:1rem}.gr-item h3{margin:0 0 .75rem}.gr-numbers{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.gr-numbers>div{border-radius:12px;background:#fff;padding:.7rem}.gr-numbers span,.gr-numbers strong{display:block}.gr-numbers strong{font-size:1.8rem;color:#1c5a43}.gr-item p{margin-bottom:0}
 </style></head><body><main><header><div class="hero-copy"><div class="mast"><div><span class="tag">SilverRank · 공공데이터</span><h1>오늘은 편하게 나가요</h1></div><button id="scale" type="button" aria-label="글씨 크기 변경">돋보기 · 100%</button></div><p>덜 걷고, 덜 서고, 예산에 맞춰 고르는 나들이.</p></div><figure class="hero-cover"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG/1920px-Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG" alt="동작역으로 들어오는 서울 지하철 4호선 열차"><figcaption>동작역 4호선 · <a href="https://commons.wikimedia.org/wiki/File:Seoul_Metro_Line_4_train_arriving_at_Dongjak.JPG">Mtattrain / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure></header>
 <p class="note"><b>공공데이터 모드:</b> 아래 혼잡 히트맵은 서울교통공사의 2026년 9월 평일 집계입니다. 지금 열차의 혼잡도·기상청 실황·예보는 승인된 자료가 들어오기 전까지 표시하지 않습니다. 코스 순서는 선택 조건을 반영한 서비스 제안이지 실측 접근성 순위가 아닙니다.</p><section class="panel" id="weatherLive"><h2>기상청 실황과 단기예보</h2><p id="weatherData" role="status">조회 상태 확인 중</p><p id="weatherForecast"></p><p id="shortForecast"></p><button id="useLocation" type="button">내 위치 사용</button><p id="locationState" class="quiet">위치를 허용하지 않으면 서울 국립중앙박물관 기준으로 안내해요.</p><p><a href="https://apihub.kma.go.kr/apiList.do?seqApi=10">기상청 원자료</a> · <button id="weatherReload" type="button">다시 확인</button></p></section>
 <section id="visual" class="panel"><div class="vtop"><div><h2>오늘 조건에 맞는 나들이</h2><p class="quiet">왼쪽은 기본 순위, 오른쪽은 확인된 날씨와 관심사를 반영한 순위예요.</p></div><button id="playVisual" type="button" aria-pressed="false">순위 변화 재생</button></div><div id="chartwrap" class="chartwrap"></div><div id="rankcompare" class="compare"></div><p class="cfoot" id="comparewhy" role="status"></p></section><section class="panel"><h2>나들이 조건 고르기</h2><div class="controls">
 <label>나들이 관심사<select id="want"><option value="any">아무거나 좋아요</option><option value="warm">따뜻한 온천</option><option value="museum">실내 전시</option><option value="market">시장 구경·먹거리</option><option value="walk">공원 산책</option><option value="history">궁궐·역사</option><option value="craft">공예·전통</option><option value="garden">식물원·온실</option></select></label>
 <label>일반 입장료 한도<select id="budget"><option value="none">제한 없음</option><option value="0">입장 무료만</option><option value="1000">1,000원 이하</option><option value="5000">5,000원 이하</option></select></label>
 </div><p><button id="easy" aria-pressed="false" type="button">걷기 부담 줄이기</button></p><p id="change" role="status"></p></section>
+<section class="panel" id="genrankView"><div class="vtop"><div><h2>AI 추천 순위와 내 조건 비교</h2><p class="quiet">AI가 자주 추천한 곳과, 내 관심사·입장료 조건에 맞는 곳을 따로 봐요.</p></div><span class="badge">GenRank.com</span></div><p id="genrankStatus" role="status"></p><div class="gr-grid" id="genrankRows"></div><p class="quiet">GenRank.com은 AI 답변에서의 노출 지표예요. 실제 방문량, 안전도, 접근성 평가가 아니에요. <a href="https://www.genrank.com/ko-kr/c/places-travel-attractions">GenRank.com 관광 명소 전체 순위</a></p></section>
 <div class="layout"><section><h2>오늘 갈 곳 <span class="quiet">· 선택 조건순</span></h2><div id="rank"></div></section>
 <section class="panel" id="trip"><h2 id="tripTitle">선택한 코스</h2><p class="quiet">경로 개념도 · 실측 거리·무계단 연결 확인 전</p><div id="map" class="map"></div><h3>다음 한 걸음</h3><p class="step" id="step" aria-live="polite"></p><div class="row"><button id="prev" type="button">이전</button><button id="next" type="button">다음</button><button id="speak" type="button">읽어줘</button></div><p class="quiet" id="voiceStatus" role="status"></p></section></div>
 <section class="panel" id="journey"><h2>여기서 코스까지 길찾기</h2>
@@ -191,6 +193,43 @@ $('weatherReload').addEventListener('click',showWeather);
 globalThis.navigator?.permissions?.query({name:'geolocation'}).then(p=>{if(p.state==='granted')usePosition()}).catch(()=>{});
 setInterval(()=>{if(!document.hidden)showWeather()},600000);
 
+const grSource='https://www.genrank.com/ko-kr/c/places-travel-attractions';
+let grData=null, grState='loading', grLocal=[];
+function drawGenrank(){
+ const msg=$('genrankStatus'), target=$('genrankRows');
+ target.replaceChildren();
+ if(!grData){
+  msg.textContent=grState==='loading'?'GenRank.com 데이터 확인 중…':'API 값을 아직 받지 못했어요. 확인되지 않은 순위는 표시하지 않아요.';
+  return;
+ }
+ msg.textContent='GenRank.com · 한국 관광 명소 · '+grData.weekStart+' 시작 주'+(grState==='ok'?'':' · 마지막 확인본');
+ if(!grData.rows.length){msg.textContent+=' · 조회 범위 안에 실버랭크 코스와 이름이 일치하는 곳이 없어요.';return;}
+ for(const r of grData.rows){
+  const trip=trips.find(x=>x.id===r.id);if(!trip||!Number.isInteger(r.rank)||r.rank<1)continue;
+  const index=grLocal.findIndex(x=>x.x.id===r.id);
+  const item=document.createElement('article');item.className='gr-item';
+  const h=document.createElement('h3');h.textContent=trip.name;
+  const row=document.createElement('div');row.className='gr-numbers';
+  for(const [label,n] of [['GenRank.com',r.rank+'위'],['내 조건',index>=0?(index+1)+'위':'한도 밖']]){
+   const box=document.createElement('div'), name=document.createElement('span'), val=document.createElement('strong');
+   name.textContent=label;val.textContent=n;box.append(name,val);row.append(box);
+  }
+  item.append(h,row);
+  if(Number.isInteger(r.previousRank)&&r.previousRank>0){const prior=document.createElement('p');prior.className='quiet';prior.textContent='이전 GenRank.com 순위 '+r.previousRank+'위';item.append(prior);}
+  target.append(item);
+ }
+}
+async function loadGenrank(){
+ try{
+  const cfg=await fetch('./weather-config.json',{signal:AbortSignal.timeout(4500),cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();});
+  const base=new URL(cfg.origin);if(base.protocol!=='https:'||base.username||base.password)throw Error();
+  const v=await fetch(new URL('/genrank',base),{signal:AbortSignal.timeout(14000),credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error();return r.json();});
+  if(v.snapshot?.source!=='GenRank.com'||v.snapshot.sourceUrl!==grSource||!/^\d{4}-\d{2}-\d{2}$/.test(v.snapshot.weekStart)||!Array.isArray(v.snapshot.rows))throw Error();
+  grData=v.snapshot;grState=v.status;
+ }catch{grState='unavailable';}
+ drawGenrank();
+}
+
 function compareRanks(rows){
  const before=ranking('unknown','unknown','any',false,null).slice(0,3);let p=rows.filter(z=>!z.over).slice(0,3),labels=['날씨 미반영 · 기본 조건','현재 날씨·관심사'];
  const col=(items,j)=>'<div><span class="cLabel">'+labels[j]+'</span>'+ (items.length?items.map(({x},i)=>'<div class="entry snap" style="--route:'+hues[x.id]+';animation-delay:'+i*65+'ms"><b>'+(i+1)+'</b>'+x.name+'</div>').join(''):'<p>예산 안 후보 없음</p>')+'</div>';
@@ -200,9 +239,9 @@ function compareRanks(rows){
  $('comparewhy').textContent=p.length&&p[0].x.id!==before[0].x.id?'조건순 1위가 '+p[0].x.name+'로 바뀌었어요. '+p[0].reasons.join(' · '):p.length?'같은 곳이 조건순 1위예요.':'현재 입장료 한도에서 확인된 후보가 없어요.';
 }
 function updateRank(){const b=$('budget').value;let rows=ranking(liveFactors.weather,liveFactors.temp,$('want').value,$('easy').getAttribute('aria-pressed')==='true',b==='none'?null:Number(b));
- compareRanks(rows); const ok=rows.filter(o=>!o.over);const head=ok[0]?.x.name;const change=!head?'입장료 한도에 맞는 확인된 후보 없음':prevRank&&head!==prevRank?'조건이 바뀌어 1위가 '+head+'로 바뀌었어요.':'현재 조건순 1위: '+head;
+ compareRanks(rows); const ok=rows.filter(o=>!o.over);grLocal=ok;drawGenrank();const head=ok[0]?.x.name;const change=!head?'입장료 한도에 맞는 확인된 후보 없음':prevRank&&head!==prevRank?'조건이 바뀌어 1위가 '+head+'로 바뀌었어요.':'현재 조건순 1위: '+head;
  $('change').textContent=change;prevRank=head??'';let rank=0;
- $('rank').innerHTML=rows.map(({x,over,reasons})=>'<article class="card changed"><span class="rank">'+(over?'한도 밖·미확인':(++rank)+'위')+'</span>'+photo(pictures[x.id]||pictures.onyang,'course-photo')+'<h3>'+x.name+'</h3><p><span class="badge">'+x.note+'</span></p>'+(x.id==='museum'?'<p class="quiet"><a href="https://www.genrank.com/ko-kr/w/2026-52/c/places-travel-attractions">GenRank 관광 명소 · 2026-52주 공개 2위</a></p>':'<p class="quiet">이 코스의 GenRank 공식 순위 미확인</p>')+'<p>'+ (reasons.join(' · ')||'기본 추천 순서')+'</p><p class="quiet">교통비·식사·추가 체험은 별도</p>'+feePill(x)+'<div class="row"><button data-trip="'+x.id+'" type="button">코스 보기</button><a href="'+x.source+'">공식 안내</a></div></article>').join('');
+ $('rank').innerHTML=rows.map(({x,over,reasons})=>'<article class="card changed"><span class="rank">'+(over?'한도 밖·미확인':(++rank)+'위')+'</span>'+photo(pictures[x.id]||pictures.onyang,'course-photo')+'<h3>'+x.name+'</h3><p><span class="badge">'+x.note+'</span></p>'+(x.id==='museum'?'<p class="quiet"><a href="https://www.genrank.com/ko-kr/w/2026-52/c/places-travel-attractions">GenRank.com · 2026-52주 공개 페이지 기준 2위</a></p>':'<p class="quiet">이 코스의 GenRank 공식 순위 미확인</p>')+'<p>'+ (reasons.join(' · ')||'기본 추천 순서')+'</p><p class="quiet">교통비·식사·추가 체험은 별도</p>'+feePill(x)+'<div class="row"><button data-trip="'+x.id+'" type="button">코스 보기</button><a href="'+x.source+'">공식 안내</a></div></article>').join('');
  if(ok.length&&(selected.id!==ok[0].x.id)){selected=ok[0].x;step=0}renderTrip();}
 function renderTrip(){ $('tripTitle').textContent=selected.name;$('map').innerHTML='<svg viewBox="0 0 310 195" role="img" aria-label="선택한 코스의 순서도"><path d="M25 32 L25 150" stroke="#32795e" stroke-width="6" stroke-linecap="round" fill="none"/>'+selected.nodes.map((x,i)=>{let y=32+59*i;return '<circle cx="25" cy="'+y+'" r="10" class="'+(i===step?'route-current':'route-node')+'"/><text x="46" y="'+(y+5)+'">'+x+'</text>'}).join('')+'</svg>' ;$('step').textContent=(step+1)+' / '+selected.steps.length+' · '+selected.steps[step];$('prev').disabled=step===0;$('next').disabled=step===selected.steps.length-1;$('voiceStatus').textContent='';renderTraffic();renderFood();renderJourney()}
 function renderTraffic(){
@@ -288,6 +327,6 @@ for(const [id,m] of [['prev',-1],['next',1]])$(id).addEventListener('click',()=>
 for(const id of ['now','later'])$(id).addEventListener('click',()=>{view=id;renderTraffic()});
 $('scale').addEventListener('click',()=>{const z=[1,1.3,1.6,2];zoomIndex=(zoomIndex+1)%z.length;document.documentElement.style.setProperty('--scale',z[zoomIndex]);$('scale').textContent='돋보기 · '+Math.round(z[zoomIndex]*100)+'%'});
 $('speak').addEventListener('click',()=>{if(!('speechSynthesis' in window)){$('voiceStatus').textContent='이 브라우저는 음성 안내를 지원하지 않아요.';return}const u=new SpeechSynthesisUtterance(selected.steps[step]);u.lang='ko-KR';u.rate=.86;u.onerror=()=>{$('voiceStatus').textContent='이 기기에서 한국어 음성을 재생하지 못했어요.'};speechSynthesis.cancel();speechSynthesis.speak(u)});
-syncStations();updateRank();showWeather();
+syncStations();updateRank();showWeather();loadGenrank();
 }
 </script></body></html>
