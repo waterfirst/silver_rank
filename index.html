@@ -207,6 +207,8 @@ function drawViz(){
  $('viz').innerHTML='<h3>'+row[0]+' → '+state.next+' 방면 · 30분 평균 혼잡도</h3><p>표시된 08~20시 중 가장 낮은 구간: <b>'+best.label+' 시작 · '+best.pct.toFixed(1)+'%</b>. 빈 좌석 수는 알 수 없습니다.</p><div class="heat">'+slots.map(q=>'<div class="cell '+(q.pct>=80?'high':q.pct>=45?'mid':'low')+'">'+q.label+'<br><strong>'+q.pct.toFixed(1)+'%</strong></div>').join('')+'</div><p class="quiet">색상은 이 차트의 구간 구분(45% 미만 / 45~80% 미만 / 80% 이상)이며 안전 판정이 아닙니다. 주말·계절·날씨별 집계는 확인자료 없음.</p>';
 }
 $('playVisual').addEventListener('click',updateRank);
+for(const x of ['want','budget'])$(x).addEventListener('change',updateRank);
+$('easy').addEventListener('click',()=>{$('easy').setAttribute('aria-pressed',String($('easy').getAttribute('aria-pressed')!=='true'));updateRank()});
 $('rank').addEventListener('click',e=>{const b=e.target.closest('[data-trip]');if(b){selected=trips.find(q=>q.id===b.dataset.trip);step=0;renderTrip();$('tripTitle').setAttribute('tabindex','-1');$('tripTitle').focus()}});
 for(const [id,m] of [['prev',-1],['next',1]])$(id).addEventListener('click',()=>{step=Math.min(selected.steps.length-1,Math.max(0,step+m));renderTrip()});
 for(const id of ['now','later'])$(id).addEventListener('click',()=>{view=id;renderTraffic()});
